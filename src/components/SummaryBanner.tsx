@@ -8,12 +8,10 @@ interface SummaryBannerProps {
     total: number;
     available: number;
     taken: number;
-    unableToVerify: number;
     invalid: number;
   };
   onExportReport: () => void;
   onCopyUsername: () => void;
-  onOpenAvailableTabs?: () => void;
   availableCount: number;
 }
 
@@ -42,72 +40,66 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
   };
 
   return (
-    <div className="w-full bg-white/90 border border-zinc-200/80 rounded-2xl p-4 sm:p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] backdrop-blur-md mb-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Left: Checked Handle and Quick Status */}
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center font-mono font-bold text-lg shadow-sm shrink-0">
+    <div className="w-full bg-white border border-zinc-200 rounded-2xl p-3.5 sm:p-4 shadow-sm mb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        {/* Left: Checked Handle */}
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-zinc-900 text-white flex items-center justify-center font-mono font-bold text-base shadow-xs shrink-0">
             @
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-lg text-zinc-900 tracking-tight">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-base sm:text-lg text-zinc-900 tracking-tight truncate">
                 {username}
               </span>
               <button
                 onClick={handleCopyUser}
-                className="p-1 text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors"
+                className="p-1 text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors shrink-0"
                 title="Copy username"
               >
-                {copiedUsername ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                {copiedUsername ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
               </button>
             </div>
-            <div className="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
-              <span>Audited across {counts.total} global platforms</span>
+            <div className="text-[11px] text-zinc-400 leading-tight">
+              Checked across {counts.total} networks
             </div>
           </div>
         </div>
 
         {/* Middle: Metrics Pills */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             <span className="font-semibold">{counts.available}</span>
             <span className="text-emerald-700">Available</span>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-700">
-            <span className="w-2 h-2 rounded-full bg-zinc-400" />
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-700">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
             <span className="font-semibold">{counts.taken}</span>
             <span className="text-zinc-500">Taken</span>
-          </div>
-
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
-            <span className="font-semibold">{counts.unableToVerify}</span>
-            <span className="text-amber-700">Verify Live</span>
           </div>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
           {availableCount > 0 && (
             <button
               onClick={triggerConfetti}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-medium transition-colors border border-zinc-200/60"
-              title="Celebrate"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-medium transition-colors border border-zinc-200"
+              title="Celebrate available handles"
             >
-              <Sparkles size={14} className="text-amber-500" />
+              <Sparkles size={12} className="text-amber-500" />
               <span>Celebrate</span>
             </button>
           )}
 
           <button
             onClick={onExportReport}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium transition-all shadow-sm active:scale-[0.98]"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium transition-all shadow-xs active:scale-[0.98]"
           >
-            <Share2 size={13} />
-            <span>Copy Full Report</span>
+            <Share2 size={12} />
+            <span>Report</span>
           </button>
         </div>
       </div>

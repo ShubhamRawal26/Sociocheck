@@ -24,7 +24,7 @@ export interface PlatformConfig {
   profileUrl: (username: string) => string;
   claimUrl?: (username: string) => string;
   color?: string; // Subtle brand accent
-  apiCheckType: 'github' | 'gitlab' | 'devto' | 'hackernews' | 'reddit' | 'cors_probe';
+  apiCheckType: 'github' | 'gitlab' | 'devto' | 'hackernews' | 'bluesky' | 'reddit' | 'cors_probe';
 }
 
 export interface PlatformCheckResult {

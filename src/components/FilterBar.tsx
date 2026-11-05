@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, CheckCircle2, XCircle, HelpCircle, AlertTriangle, Layers, Copy } from 'lucide-react';
+import { Search, CheckCircle2, XCircle, AlertTriangle, Layers, Copy } from 'lucide-react';
 import type { AvailabilityStatus, PlatformCategory } from '../types/platform';
 
 interface FilterBarProps {
@@ -13,7 +13,6 @@ interface FilterBarProps {
     total: number;
     available: number;
     taken: number;
-    unableToVerify: number;
     invalid: number;
   };
   onExportSummary: () => void;
@@ -32,20 +31,20 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onCopyAvailable,
 }) => {
   return (
-    <div className="w-full space-y-3 mb-6">
-      {/* Top row: Status Tabs & Quick Export Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Status Pill Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+    <div className="w-full space-y-3 mb-5">
+      {/* Top row: Status Tabs & Export Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        {/* Status Pill Tabs (Scrollable on small screens) */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             onClick={() => onStatusChange('all')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
+            className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
               activeStatus === 'all'
-                ? 'bg-zinc-900 text-white shadow-sm'
-                : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-zinc-200/80'
+                ? 'bg-zinc-900 text-white shadow-xs'
+                : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-zinc-200'
             }`}
           >
-            <Layers size={13} />
+            <Layers size={12} />
             <span>All</span>
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] ${
@@ -58,13 +57,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           <button
             onClick={() => onStatusChange('available')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
+            className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
               activeStatus === 'available'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-white text-zinc-600 hover:text-emerald-700 hover:bg-emerald-50/50 border border-zinc-200/80'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-white text-zinc-600 hover:text-emerald-700 hover:bg-emerald-50/50 border border-zinc-200'
             }`}
           >
-            <CheckCircle2 size={13} className={activeStatus === 'available' ? 'text-emerald-200' : 'text-emerald-500'} />
+            <CheckCircle2 size={12} className={activeStatus === 'available' ? 'text-emerald-200' : 'text-emerald-600'} />
             <span>Available</span>
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] ${
@@ -77,13 +76,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           <button
             onClick={() => onStatusChange('taken')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
+            className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
               activeStatus === 'taken'
-                ? 'bg-zinc-700 text-white shadow-sm'
-                : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-zinc-200/80'
+                ? 'bg-zinc-700 text-white shadow-xs'
+                : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-zinc-200'
             }`}
           >
-            <XCircle size={13} className={activeStatus === 'taken' ? 'text-zinc-300' : 'text-zinc-400'} />
+            <XCircle size={12} className={activeStatus === 'taken' ? 'text-zinc-300' : 'text-zinc-400'} />
             <span>Taken</span>
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] ${
@@ -94,35 +93,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </span>
           </button>
 
-          <button
-            onClick={() => onStatusChange('unable_to_verify')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
-              activeStatus === 'unable_to_verify'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'bg-white text-zinc-600 hover:text-amber-800 hover:bg-amber-50/50 border border-zinc-200/80'
-            }`}
-          >
-            <HelpCircle size={13} className={activeStatus === 'unable_to_verify' ? 'text-amber-200' : 'text-amber-500'} />
-            <span>Unable to Verify</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeStatus === 'unable_to_verify' ? 'bg-amber-700 text-amber-100' : 'bg-amber-50 text-amber-700'
-              }`}
-            >
-              {counts.unableToVerify}
-            </span>
-          </button>
-
           {counts.invalid > 0 && (
             <button
               onClick={() => onStatusChange('invalid')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 ${
                 activeStatus === 'invalid'
-                  ? 'bg-rose-600 text-white shadow-sm'
+                  ? 'bg-rose-600 text-white shadow-xs'
                   : 'bg-white text-rose-600 hover:bg-rose-50 border border-rose-200'
               }`}
             >
-              <AlertTriangle size={13} />
+              <AlertTriangle size={12} />
               <span>Invalid</span>
               <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] ${
@@ -136,40 +116,40 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Action Buttons: Copy Available / Export */}
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
           {counts.available > 0 && (
             <button
               onClick={onCopyAvailable}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 transition-colors shadow-sm"
-              title="Copy list of all available platforms"
+              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs"
+              title="Copy all available handles"
             >
-              <Copy size={12} />
-              <span>Copy Available ({counts.available})</span>
+              <Copy size={11} />
+              <span>Available ({counts.available})</span>
             </button>
           )}
 
           <button
             onClick={onExportSummary}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-zinc-700 border border-zinc-200/90 hover:bg-zinc-50 hover:text-zinc-900 transition-colors shadow-sm"
-            title="Export full summary report"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50 hover:text-zinc-900 transition-colors shadow-2xs"
+            title="Export full report"
           >
-            <Copy size={12} />
-            <span>Export Report</span>
+            <Copy size={11} />
+            <span>Export</span>
           </button>
         </div>
       </div>
 
-      {/* Bottom row: Category selector & Platform search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        {/* Category Filters */}
-        <div className="flex items-center gap-1">
+      {/* Bottom row: Category selector & Search filter */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5">
+        {/* Category Pills */}
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-0.5 sm:pb-0">
           {(['all', 'social', 'developer', 'content'] as PlatformCategory[]).map((cat) => (
             <button
               key={cat}
               onClick={() => onCategoryChange(cat)}
-              className={`px-2.5 py-1 rounded-lg text-xs capitalize transition-colors ${
+              className={`px-2.5 py-1 rounded-lg text-xs capitalize transition-colors shrink-0 ${
                 activeCategory === cat
-                  ? 'font-semibold text-zinc-900 bg-zinc-200/70'
+                  ? 'font-semibold text-zinc-900 bg-zinc-200/80'
                   : 'font-normal text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100'
               }`}
             >
@@ -178,15 +158,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           ))}
         </div>
 
-        {/* Search input to filter specific platform */}
-        <div className="relative w-full sm:w-64">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
+        {/* Search platform input */}
+        <div className="relative w-full sm:w-56">
+          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Filter platforms..."
-            className="w-full pl-8 pr-3 py-1.5 bg-white border border-zinc-200/80 rounded-xl text-xs text-zinc-800 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5 transition-all"
+            placeholder="Filter platform name..."
+            className="w-full pl-7 pr-3 py-1.5 bg-white border border-zinc-200 rounded-xl text-xs text-zinc-800 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5 transition-all"
           />
         </div>
       </div>

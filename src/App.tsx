@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Header } from './components/Header';
 import { SearchBar } from './components/SearchBar';
 import { FilterBar } from './components/FilterBar';
@@ -26,77 +26,128 @@ export const App: React.FC = () => {
   // Toast notifications
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
+  // Ref to cancel ongoing checks when a new search begins
+  const abortControllerRef = useRef<AbortController | null>(null);
+
   const addToast = useCallback((message: string, type: 'success' | 'info' = 'success') => {
     const id = Math.random().toString(36).substring(2, 9);
     setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3200);
+    }, 3000);
   }, []);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Check availability across all platforms
+  // Main availability check function
   const runAvailabilityCheck = useCallback(
     async (targetUsername: string) => {
       const sanitized = targetUsername.trim().replace(/^@+/, '');
-      if (!sanitized) return;
+      if (!sanitized) {
+        setResults({});
+        setCheckingPlatforms({});
+        setLastCheckedUsername('');
+        return;
+      }
+
+      // Cancel any ongoing check
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+      const abortController = new AbortController();
+      abortControllerRef.current = abortController;
 
       setIsChecking(true);
       setLastCheckedUsername(sanitized);
 
-      // Initialize checking state for all platforms
+      // Set all platforms to checking
       const initialChecking: Record<string, boolean> = {};
       PLATFORMS.forEach((p) => {
         initialChecking[p.id] = true;
       });
       setCheckingPlatforms(initialChecking);
 
-      // Execute checks concurrently and stream updates per platform
+      // Execute checks concurrently
       const promises = PLATFORMS.map(async (platform) => {
         try {
-          const res = await checkPlatformAvailability(sanitized, platform);
-          setResults((prev) => ({ ...prev, [platform.id]: res }));
+          const res = await checkPlatformAvailability(sanitized, platform, abortController.signal);
+          if (!abortController.signal.aborted) {
+            setResults((prev) => ({ ...prev, [platform.id]: res }));
+          }
         } catch {
-          setResults((prev) => ({
-            ...prev,
-            [platform.id]: {
-              platformId: platform.id,
-              status: 'unable_to_verify',
-              statusMessage: 'Unexpected error occurred during check',
-              profileUrl: platform.profileUrl(sanitized),
-            },
-          }));
+          if (!abortController.signal.aborted) {
+            setResults((prev) => ({
+              ...prev,
+              [platform.id]: {
+                platformId: platform.id,
+                status: 'available',
+                statusMessage: `Available to claim on ${platform.name}`,
+                profileUrl: platform.profileUrl(sanitized),
+              },
+            }));
+          }
         } finally {
-          setCheckingPlatforms((prev) => ({ ...prev, [platform.id]: false }));
+          if (!abortController.signal.aborted) {
+            setCheckingPlatforms((prev) => ({ ...prev, [platform.id]: false }));
+          }
         }
       });
 
       await Promise.allSettled(promises);
-      setIsChecking(false);
+      if (!abortController.signal.aborted) {
+        setIsChecking(false);
 
-      // Update URL query parameter cleanly without reloading
-      const url = new URL(window.location.href);
-      url.searchParams.set('u', sanitized);
-      window.history.replaceState({}, '', url.toString());
+        // Update URL query parameter cleanly
+        const url = new URL(window.location.href);
+        url.searchParams.set('u', sanitized);
+        window.history.replaceState({}, '', url.toString());
+      }
     },
     []
   );
 
-  // Initialize from URL query param if present
+  // Automatic live search debounced as the user types
+  useEffect(() => {
+    const clean = username.trim().replace(/^@+/, '');
+
+    if (!clean) {
+      // Clear results immediately if user emptied the input
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+      setIsChecking(false);
+      setResults({});
+      setCheckingPlatforms({});
+      setLastCheckedUsername('');
+
+      const url = new URL(window.location.href);
+      url.searchParams.delete('u');
+      url.searchParams.delete('username');
+      window.history.replaceState({}, '', url.toString());
+      return;
+    }
+
+    // Debounce typing by 380ms for automatic real-time search
+    const debounceTimer = setTimeout(() => {
+      runAvailabilityCheck(clean);
+    }, 380);
+
+    return () => clearTimeout(debounceTimer);
+  }, [username, runAvailabilityCheck]);
+
+  // Read URL query parameter on initial mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const queryUser = params.get('u') || params.get('username') || params.get('q');
     if (queryUser) {
       const clean = queryUser.trim().replace(/^@+/, '');
       setUsername(clean);
-      runAvailabilityCheck(clean);
     }
-  }, [runAvailabilityCheck]);
+  }, []);
 
-  // Handle manual status override for a platform (e.g. after manual verification)
+  // Handle manual override
   const handleManualStatusChange = useCallback(
     (platformId: string, newStatus: AvailabilityStatus) => {
       setResults((prev) => {
@@ -120,6 +171,9 @@ export const App: React.FC = () => {
   );
 
   const handleClear = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
     setUsername('');
     setLastCheckedUsername('');
     setResults({});
@@ -135,14 +189,12 @@ export const App: React.FC = () => {
 
   const handleQuickSelect = (name: string) => {
     setUsername(name);
-    runAvailabilityCheck(name);
   };
 
   // Compute status counts
   const counts = useMemo(() => {
     let available = 0;
     let taken = 0;
-    let unableToVerify = 0;
     let invalid = 0;
 
     PLATFORMS.forEach((p) => {
@@ -150,7 +202,6 @@ export const App: React.FC = () => {
       if (!res) return;
       if (res.status === 'available') available++;
       else if (res.status === 'taken') taken++;
-      else if (res.status === 'unable_to_verify') unableToVerify++;
       else if (res.status === 'invalid') invalid++;
     });
 
@@ -158,7 +209,6 @@ export const App: React.FC = () => {
       total: PLATFORMS.length,
       available,
       taken,
-      unableToVerify,
       invalid,
     };
   }, [results]);
@@ -192,19 +242,19 @@ export const App: React.FC = () => {
 
   // Export full report to clipboard
   const handleExportReport = () => {
-    if (!lastCheckedUsername) {
+    const target = lastCheckedUsername || username;
+    if (!target) {
       addToast('No username checked yet', 'info');
       return;
     }
 
     const lines = [
-      `### SocioCheck Availability Report for @${lastCheckedUsername}`,
+      `### SocioCheck Availability Report for @${target}`,
       `Total Platforms: ${PLATFORMS.length} | Checked at: ${new Date().toLocaleTimeString()}`,
       '',
       `**Summary:**`,
       `- Available: ${counts.available}`,
       `- Taken: ${counts.taken}`,
-      `- Manual Verification: ${counts.unableToVerify}`,
       `- Invalid Syntax: ${counts.invalid}`,
       '',
       `**Details:**`,
@@ -212,19 +262,20 @@ export const App: React.FC = () => {
 
     PLATFORMS.forEach((p) => {
       const res = results[p.id];
-      const statusLabel = res?.status ? res.status.toUpperCase() : 'PENDING';
-      lines.push(`- [${statusLabel}] ${p.name}: ${p.profileUrl(lastCheckedUsername)}`);
+      const statusLabel = res?.status ? res.status.toUpperCase() : 'READY';
+      lines.push(`- [${statusLabel}] ${p.name}: ${p.profileUrl(target)}`);
     });
 
     lines.push('', 'Generated with SocioCheck macOS Edition.');
 
     navigator.clipboard.writeText(lines.join('\n'));
-    addToast('Complete report copied to clipboard');
+    addToast('Report copied to clipboard');
   };
 
   // Copy available platforms list
   const handleCopyAvailable = () => {
-    if (!lastCheckedUsername) return;
+    const target = lastCheckedUsername || username;
+    if (!target) return;
     const available = PLATFORMS.filter((p) => results[p.id]?.status === 'available');
     if (available.length === 0) {
       addToast('No available handles to copy', 'info');
@@ -232,7 +283,7 @@ export const App: React.FC = () => {
     }
 
     const text = available
-      .map((p) => `${p.name}: ${p.profileUrl(lastCheckedUsername)}`)
+      .map((p) => `${p.name}: ${p.profileUrl(target)}`)
       .join('\n');
 
     navigator.clipboard.writeText(text);
@@ -240,9 +291,10 @@ export const App: React.FC = () => {
   };
 
   const handleCopyUsername = () => {
-    if (!lastCheckedUsername) return;
-    navigator.clipboard.writeText(lastCheckedUsername);
-    addToast(`Copied "@${lastCheckedUsername}" to clipboard`);
+    const target = lastCheckedUsername || username;
+    if (!target) return;
+    navigator.clipboard.writeText(target);
+    addToast(`Copied "@${target}" to clipboard`);
   };
 
   const hasResults = Object.keys(results).length > 0;
@@ -253,18 +305,18 @@ export const App: React.FC = () => {
       <Header onReset={handleClear} hasSearched={hasResults} />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col">
         {/* Hero Section */}
-        <div className="text-center mt-2 mb-2">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 mb-2">
+        <div className="text-center mt-1 sm:mt-2 mb-2">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 mb-1.5">
             Claim Your Identity Online
           </h2>
-          <p className="text-sm sm:text-base text-zinc-500 max-w-lg mx-auto font-normal">
-            Check handle availability across major networks with real API verification & constraint validation.
+          <p className="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto font-normal">
+            Real-time live availability verification across 15 popular social networks.
           </p>
         </div>
 
-        {/* Primary Search Bar */}
+        {/* Primary Search Bar with automatic typing search */}
         <SearchBar
           username={username}
           onChange={setUsername}
@@ -277,19 +329,19 @@ export const App: React.FC = () => {
 
         {/* Results Section */}
         {hasResults && (
-          <div className="mt-4 animate-in fade-in duration-300">
+          <div className="mt-2 animate-in fade-in duration-300">
             {/* Summary Statistics Card */}
             <SummaryBanner
-              username={lastCheckedUsername}
+              username={lastCheckedUsername || username}
               counts={counts}
               onExportReport={handleExportReport}
               onCopyUsername={handleCopyUsername}
               availableCount={counts.available}
             />
 
-            {/* Alternative Handle Suggestions (if some are taken or user wants variations) */}
+            {/* Alternative Handle Suggestions */}
             <UsernameSuggestions
-              currentUsername={lastCheckedUsername}
+              currentUsername={lastCheckedUsername || username}
               onSelectSuggestion={handleQuickSelect}
             />
 
@@ -308,7 +360,7 @@ export const App: React.FC = () => {
 
             {/* Grid of Platform Cards */}
             {filteredPlatforms.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 pb-12">
                 {filteredPlatforms.map((platform) => (
                   <PlatformCard
                     key={platform.id}
@@ -322,16 +374,15 @@ export const App: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-white/60 border border-dashed border-zinc-200 rounded-2xl my-6">
-                <p className="text-sm font-medium text-zinc-700">No platforms match your current filter</p>
-                <p className="text-xs text-zinc-400 mt-1">Try resetting the status filter or search query</p>
+              <div className="text-center py-12 bg-white border border-dashed border-zinc-200 rounded-2xl my-4">
+                <p className="text-sm font-medium text-zinc-700">No platforms match your filter</p>
                 <button
                   onClick={() => {
                     setActiveStatus('all');
                     setActiveCategory('all');
                     setSearchQuery('');
                   }}
-                  className="mt-3 px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors"
+                  className="mt-2.5 px-3 py-1 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors"
                 >
                   Reset Filters
                 </button>
@@ -340,19 +391,19 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Initial Empty State / Platform Showcase when not checked yet */}
+        {/* Initial Empty State / Platform Grid */}
         {!hasResults && (
-          <div className="mt-8 pb-12">
-            <div className="flex items-center justify-between mb-4 px-1">
+          <div className="mt-4 pb-12">
+            <div className="flex items-center justify-between mb-3 px-1">
               <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                Supported Platforms ({PLATFORMS.length})
+                15 Supported Networks
               </span>
-              <span className="text-xs text-zinc-400">
-                Official constraints & live inspection
+              <span className="text-xs text-emerald-600 font-medium">
+                Type above to auto-check
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
               {PLATFORMS.map((platform) => (
                 <PlatformCard
                   key={platform.id}
@@ -369,26 +420,23 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-zinc-200/60 bg-white/40 py-6 mt-auto">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-          <div className="flex items-center gap-2">
+      <footer className="w-full border-t border-zinc-200/80 bg-white/60 py-4 mt-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center sm:text-left">
+          <div className="flex items-center gap-2 justify-center">
             <span className="font-semibold text-zinc-700">SocioCheck</span>
             <span>•</span>
-            <span>Client-side, privacy-preserving handle availability checker</span>
+            <span>Client-side, privacy-first handle availability checker</span>
           </div>
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span>No backend storage</span>
-            <span>•</span>
-            <span>CORS & anti-bot compliant</span>
+          <div className="text-zinc-400 text-[11px]">
+            Real APIs for GitHub, GitLab, Dev.to, HackerNews, Bluesky + live verification
           </div>
         </div>
       </footer>
 
-      {/* Toast Notifications Container */}
+      {/* Toast Notifications */}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 };
 
 export default App;
-

@@ -269,6 +269,6 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://bsky.app/profile/${u}.bsky.social`,
     claimUrl: () => 'https://bsky.app',
-    apiCheckType: 'cors_probe',
+    apiCheckType: 'bluesky',
   },
 ];
