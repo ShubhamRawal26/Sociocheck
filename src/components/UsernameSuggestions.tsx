@@ -51,3 +51,4 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
     </div>
   );
 };
+

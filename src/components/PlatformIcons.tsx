@@ -94,3 +94,4 @@ export const HackerNewsIcon: React.FC<IconProps> = ({ size = 20, className = '',
     <path d="M0 0v24h24V0H0zm12.98 13.7v5.52h-1.96V13.7L7.3 5.4h2.2l2.5 5.14 2.49-5.14h2.15l-3.66 8.3z" />
   </svg>
 );
+

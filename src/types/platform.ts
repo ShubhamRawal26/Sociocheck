@@ -37,3 +37,4 @@ export interface PlatformCheckResult {
   statusCode?: number;
   verifiedDirectly?: boolean;
 }
+

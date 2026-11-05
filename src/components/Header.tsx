@@ -69,3 +69,4 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
     </header>
   );
 };
+
