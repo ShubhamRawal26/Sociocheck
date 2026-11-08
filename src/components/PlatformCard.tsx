@@ -8,6 +8,7 @@ import {
   XCircle,
   AlertTriangle,
   Loader2,
+  ArrowUpRight,
 } from 'lucide-react';
 import type { ExtendedPlatformConfig } from '../constants/platforms';
 import type { PlatformCheckResult, AvailabilityStatus } from '../types/platform';
@@ -42,7 +43,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
     try {
       await navigator.clipboard.writeText(profileUrl);
       setCopied(true);
-      onShowToast(`Copied ${platform.name} link`);
+      onShowToast(`Copied ${platform.name} profile URL`);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       onShowToast('Failed to copy');
@@ -53,32 +54,32 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
     switch (currentStatus) {
       case 'checking':
         return (
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-medium border border-zinc-200 animate-pulse shrink-0">
-            <Loader2 size={11} className="animate-spin text-zinc-500" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs font-semibold border border-wise-ink/10 animate-pulse">
+            <Loader2 size={12} className="animate-spin text-wise-positive" />
             <span>Checking</span>
           </div>
         );
 
       case 'available':
         return (
-          <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200 shrink-0 shadow-xs">
-            <CheckCircle2 size={12} className="text-emerald-600" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-bold border border-wise-primary-neutral/50">
+            <CheckCircle2 size={13} className="text-wise-positive" />
             <span>Available</span>
           </div>
         );
 
       case 'taken':
         return (
-          <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-medium border border-zinc-200 shrink-0">
-            <XCircle size={12} className="text-zinc-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs font-semibold border border-wise-ink/10">
+            <XCircle size={13} className="text-wise-mute" />
             <span>Taken</span>
           </div>
         );
 
       case 'invalid':
         return (
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-medium border border-rose-200 shrink-0">
-            <AlertTriangle size={11} className="text-rose-500" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-negative-bg text-wise-canvas text-xs font-bold">
+            <AlertTriangle size={13} className="text-wise-warning" />
             <span>Invalid</span>
           </div>
         );
@@ -86,7 +87,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
       case 'idle':
       default:
         return (
-          <div className="px-2 py-0.5 rounded-full bg-zinc-50 text-zinc-400 text-[11px] font-normal border border-zinc-200/60 shrink-0">
+          <div className="px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-mute text-xs font-semibold border border-wise-ink/10">
             <span>Ready</span>
           </div>
         );
@@ -96,34 +97,32 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.18 }}
-      className={`relative flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl bg-white border transition-all duration-200 ${
+      className={`relative flex flex-col justify-between p-6 rounded-wise-xl bg-wise-canvas border transition-all duration-200 ${
         currentStatus === 'available'
-          ? 'border-emerald-200/90 shadow-[0_2px_10px_rgba(16,185,129,0.06)] hover:border-emerald-300'
-          : currentStatus === 'invalid'
-          ? 'border-rose-200 shadow-xs hover:border-rose-300'
-          : 'border-zinc-200 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:border-zinc-300 hover:shadow-sm'
+          ? 'border-wise-primary-neutral shadow-[0_4px_16px_rgba(159,232,112,0.12)]'
+          : 'border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.03)] hover:border-wise-ink/20'
       }`}
     >
       <div>
-        {/* Header: Platform Logo, Name, Category & Status */}
-        <div className="flex items-center justify-between gap-2 mb-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
+        {/* Top Header: Platform Icon, Name, Category & Wise Status Badge */}
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div className="flex items-center gap-3 min-w-0">
+            {/* Platform Icon Box */}
             <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-zinc-200/80 shadow-xs"
-              style={{ backgroundColor: '#ffffff', color: platform.accentColor }}
+              className="w-11 h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink"
             >
-              <Icon size={19} />
+              <Icon size={22} />
             </div>
 
             <div className="min-w-0">
-              <h3 className="font-semibold text-zinc-900 text-xs sm:text-sm tracking-tight truncate leading-tight">
+              <h3 className="font-black text-wise-ink text-base tracking-tight truncate leading-tight font-sans">
                 {platform.name}
               </h3>
-              <span className="text-[10px] text-zinc-400 capitalize block leading-tight mt-0.5">
+              <span className="text-xs font-medium text-wise-mute capitalize block leading-tight mt-0.5">
                 {platform.category}
               </span>
             </div>
@@ -132,109 +131,108 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
           {getStatusBadge()}
         </div>
 
-        {/* Username Preview URL */}
-        <div className="mb-2.5">
-          <div className="flex items-center justify-between gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-50 border border-zinc-200/70 text-[11px] font-mono text-zinc-600 group">
+        {/* Profile URL Preview Band */}
+        <div className="mb-3.5">
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-wise-md bg-wise-canvas-soft text-xs font-mono text-wise-body border border-wise-ink/5">
             <span className="truncate select-all" title={profileUrl}>
               {profileUrl.replace(/^https?:\/\//, '')}
             </span>
             <button
               onClick={handleCopy}
-              className="p-1 text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/50 rounded transition-colors shrink-0"
-              title="Copy link"
+              className="p-1 text-wise-mute hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm transition-colors shrink-0"
+              title="Copy URL"
             >
-              {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+              {copied ? <Check size={14} className="text-wise-positive" /> : <Copy size={14} />}
             </button>
           </div>
         </div>
 
         {/* Status description */}
-        <div className="mb-3 text-[11px] min-h-[28px] flex items-center">
+        <div className="mb-4 text-xs min-h-[32px] flex items-center">
           {currentStatus === 'available' && (
-            <p className="text-emerald-700 font-medium">
-              Free to claim right now on {platform.name}.
+            <p className="text-wise-positive-deep font-semibold">
+              Available to claim right now on {platform.name}.
             </p>
           )}
 
           {currentStatus === 'taken' && (
-            <p className="text-zinc-500 font-normal">
-              An account with this handle is already registered.
+            <p className="text-wise-body font-normal">
+              An account with this handle is registered on {platform.name}.
             </p>
           )}
 
           {currentStatus === 'invalid' && (
-            <p className="text-rose-600 font-medium">
-              {result?.statusMessage || 'Username breaks platform format rules.'}
+            <p className="text-wise-negative font-semibold">
+              {result?.statusMessage || 'Does not match network rules.'}
             </p>
           )}
 
           {currentStatus === 'checking' && (
-            <p className="text-zinc-400 italic">Verifying availability...</p>
+            <p className="text-wise-mute italic">Querying network availability...</p>
           )}
 
           {currentStatus === 'idle' && (
-            <p className="text-zinc-400">
+            <p className="text-wise-mute">
               {platform.rules.allowedCharsDescription}
             </p>
           )}
         </div>
       </div>
 
-      {/* Card Actions Footer */}
-      <div className="pt-2.5 border-t border-zinc-100 flex flex-col gap-1.5">
-        <div className="flex items-center gap-1.5">
-          {currentStatus === 'available' ? (
-            <a
-              href={claimUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 active:scale-[0.99] transition-all shadow-xs"
-            >
-              <span>Claim Handle</span>
-              <ExternalLink size={12} />
-            </a>
-          ) : (
-            <a
-              href={profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-medium hover:bg-zinc-200 hover:text-zinc-900 active:scale-[0.99] transition-all"
-            >
-              <span>Visit Profile</span>
-              <ExternalLink size={12} />
-            </a>
-          )}
-        </div>
+      {/* Action Footer */}
+      <div className="pt-3 border-t border-wise-ink/10 flex flex-col gap-2">
+        {/* Main Action Button */}
+        {currentStatus === 'available' ? (
+          <a
+            href={claimUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-semibold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs"
+          >
+            <span>Claim handle</span>
+            <ArrowUpRight size={15} />
+          </a>
+        ) : (
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-canvas text-wise-ink text-sm font-semibold border border-wise-ink/20 hover:bg-wise-canvas-soft active:scale-[0.98] transition-all"
+          >
+            <span>Visit profile</span>
+            <ExternalLink size={14} />
+          </a>
+        )}
 
-        {/* Manual quick toggle for users who want to mark custom state */}
-        <div className="flex items-center justify-between text-[10px] text-zinc-400 pt-0.5 px-0.5">
-          <span>Override:</span>
-          <div className="flex items-center gap-1">
+        {/* Manual Result Override */}
+        <div className="flex items-center justify-between text-[11px] text-wise-mute pt-1 px-1">
+          <span>Manual override:</span>
+          <div className="flex items-center gap-1.5 font-semibold">
             <button
               type="button"
               onClick={() => {
                 onManualStatusChange(platform.id, 'available');
                 onShowToast(`Marked ${platform.name} as Available`);
               }}
-              className={`px-1.5 py-0.5 rounded transition-colors ${
+              className={`px-2 py-0.5 rounded-wise-pill transition-colors ${
                 currentStatus === 'available'
-                  ? 'bg-emerald-100 text-emerald-800 font-semibold'
-                  : 'hover:bg-zinc-100 text-zinc-500'
+                  ? 'bg-wise-primary-pale text-wise-positive-deep'
+                  : 'hover:bg-wise-canvas-soft text-wise-body'
               }`}
             >
               Available
             </button>
-            <span>•</span>
+            <span>/</span>
             <button
               type="button"
               onClick={() => {
                 onManualStatusChange(platform.id, 'taken');
                 onShowToast(`Marked ${platform.name} as Taken`);
               }}
-              className={`px-1.5 py-0.5 rounded transition-colors ${
+              className={`px-2 py-0.5 rounded-wise-pill transition-colors ${
                 currentStatus === 'taken'
-                  ? 'bg-zinc-200 text-zinc-800 font-semibold'
-                  : 'hover:bg-zinc-100 text-zinc-500'
+                  ? 'bg-wise-ink text-wise-canvas'
+                  : 'hover:bg-wise-canvas-soft text-wise-body'
               }`}
             >
               Taken

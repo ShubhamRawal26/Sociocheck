@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Lightbulb } from 'lucide-react';
 
 interface UsernameSuggestionsProps {
   currentUsername: string;
@@ -22,17 +22,19 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
     `${base}hq`,
     `${base}dev`,
     `${base}app`,
-    `${base}io`,
+    `${base}global`,
   ];
 
   return (
-    <div className="w-full bg-white/70 border border-zinc-200/80 rounded-2xl p-4 sm:p-5 shadow-mac-card mb-8">
-      <div className="flex items-center gap-2 mb-3 text-xs font-semibold text-zinc-800 uppercase tracking-wider">
-        <Sparkles size={14} className="text-amber-500" />
-        <span>Alternative Handle Variations</span>
+    <div className="w-full bg-wise-canvas rounded-wise-xl p-5 sm:p-6 border border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.04)] mb-6">
+      <div className="flex items-center gap-2 mb-2">
+        <Lightbulb size={16} className="text-wise-positive" />
+        <h4 className="text-sm font-black text-wise-ink uppercase tracking-wider font-sans">
+          Recommended Variations
+        </h4>
       </div>
-      <p className="text-xs text-zinc-500 mb-3">
-        Looking for alternatives? Click any variation to check availability across all platforms:
+      <p className="text-xs text-wise-body mb-3 font-normal">
+        Looking for alternatives? Click any variation to check availability across all 15 networks:
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -41,14 +43,13 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
             key={item}
             type="button"
             onClick={() => onSelectSuggestion(item)}
-            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-mono text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100/80 hover:border-zinc-300 transition-all active:scale-[0.98]"
+            className="group flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas-soft hover:bg-wise-primary hover:text-wise-on-primary text-wise-ink text-xs font-semibold transition-all border border-wise-ink/5"
           >
             <span>@{item}</span>
-            <ArrowRight size={12} className="text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight size={13} className="text-wise-mute group-hover:text-wise-on-primary group-hover:translate-x-0.5 transition-transform" />
           </button>
         ))}
       </div>
     </div>
   );
 };
-

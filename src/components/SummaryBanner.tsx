@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Sparkles, Share2 } from 'lucide-react';
+import { Copy, Check, Sparkles, Share2, CheckCircle2, XCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface SummaryBannerProps {
@@ -32,74 +32,80 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
 
   const triggerConfetti = () => {
     confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#10b981', '#3b82f6', '#6366f1', '#f59e0b'],
+      particleCount: 60,
+      spread: 70,
+      origin: { y: 0.65 },
+      colors: ['#9fe870', '#2ead4b', '#cdffad', '#0e0f0c'],
     });
   };
 
   return (
-    <div className="w-full bg-white border border-zinc-200 rounded-2xl p-3.5 sm:p-4 shadow-sm mb-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-        {/* Left: Checked Handle */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-zinc-900 text-white flex items-center justify-center font-mono font-bold text-base shadow-xs shrink-0">
+    <div className="w-full bg-wise-canvas rounded-wise-xl p-5 sm:p-7 border border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.04)] mb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        {/* Left: Checked Handle and Headline */}
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 rounded-wise-xl bg-wise-ink text-wise-primary flex items-center justify-center font-black text-2xl shrink-0">
             @
           </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold text-base sm:text-lg text-zinc-900 tracking-tight truncate">
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="text-2xl sm:text-3xl font-black text-wise-ink tracking-tight font-sans">
                 {username}
-              </span>
+              </h3>
               <button
                 onClick={handleCopyUser}
-                className="p-1 text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors shrink-0"
-                title="Copy username"
+                className="p-1.5 text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-sm transition-colors"
+                title="Copy handle"
               >
-                {copiedUsername ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                {copiedUsername ? (
+                  <Check size={16} className="text-wise-positive" />
+                ) : (
+                  <Copy size={16} />
+                )}
               </button>
             </div>
-            <div className="text-[11px] text-zinc-400 leading-tight">
-              Checked across {counts.total} networks
-            </div>
+            <p className="text-xs text-wise-mute font-medium mt-0.5">
+              Audited across all {counts.total} global networks
+            </p>
           </div>
         </div>
 
-        {/* Middle: Metrics Pills */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="font-semibold">{counts.available}</span>
-            <span className="text-emerald-700">Available</span>
+        {/* Center: Wise Status Badges */}
+        <div className="flex items-center gap-3 flex-wrap">
+          {/* Positive Badge */}
+          <div className="flex items-center gap-2 px-4 py-2 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-sm font-semibold border border-wise-primary-neutral/40">
+            <CheckCircle2 size={16} className="text-wise-positive-deep" />
+            <span className="font-black text-base">{counts.available}</span>
+            <span>Available to claim</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-700">
-            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-            <span className="font-semibold">{counts.taken}</span>
-            <span className="text-zinc-500">Taken</span>
+          {/* Taken / Negative Badge */}
+          <div className="flex items-center gap-2 px-4 py-2 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-sm font-semibold border border-wise-ink/10">
+            <XCircle size={16} className="text-wise-mute" />
+            <span className="font-black text-base text-wise-ink">{counts.taken}</span>
+            <span>Already registered</span>
           </div>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           {availableCount > 0 && (
             <button
               onClick={triggerConfetti}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-medium transition-colors border border-zinc-200"
-              title="Celebrate available handles"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-wise-xl bg-wise-canvas-soft hover:bg-wise-primary-pale text-wise-ink hover:text-wise-positive-deep text-sm font-semibold transition-colors border border-wise-ink/10"
+              title="Celebrate handle availability"
             >
-              <Sparkles size={12} className="text-amber-500" />
+              <Sparkles size={15} className="text-wise-positive" />
               <span>Celebrate</span>
             </button>
           )}
 
           <button
             onClick={onExportReport}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium transition-all shadow-xs active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-5 py-2.5 rounded-wise-xl bg-wise-ink hover:bg-wise-ink/90 text-wise-canvas text-sm font-semibold transition-all active:scale-[0.98]"
           >
-            <Share2 size={12} />
-            <span>Report</span>
+            <Share2 size={15} />
+            <span>Copy report</span>
           </button>
         </div>
       </div>

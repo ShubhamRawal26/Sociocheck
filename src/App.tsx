@@ -113,7 +113,6 @@ export const App: React.FC = () => {
     const clean = username.trim().replace(/^@+/, '');
 
     if (!clean) {
-      // Clear results immediately if user emptied the input
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
@@ -129,7 +128,7 @@ export const App: React.FC = () => {
       return;
     }
 
-    // Debounce typing by 380ms for automatic real-time search
+    // Debounce typing by 380ms
     const debounceTimer = setTimeout(() => {
       runAvailabilityCheck(clean);
     }, 380);
@@ -161,8 +160,8 @@ export const App: React.FC = () => {
             verifiedDirectly: true,
             statusMessage:
               newStatus === 'available'
-                ? 'Manually confirmed available'
-                : 'Manually confirmed taken',
+                ? 'Manually marked available'
+                : 'Manually marked taken',
           },
         };
       });
@@ -213,15 +212,13 @@ export const App: React.FC = () => {
     };
   }, [results]);
 
-  // Filtered platforms according to status, category, and search query
+  // Filtered platforms
   const filteredPlatforms = useMemo(() => {
     return PLATFORMS.filter((platform) => {
-      // 1. Category filter
       if (activeCategory !== 'all' && platform.category !== activeCategory) {
         return false;
       }
 
-      // 2. Search query filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesName = platform.name.toLowerCase().includes(q);
@@ -229,7 +226,6 @@ export const App: React.FC = () => {
         if (!matchesName && !matchesId) return false;
       }
 
-      // 3. Status filter
       if (activeStatus !== 'all') {
         const res = results[platform.id];
         const status = res?.status || 'idle';
@@ -250,7 +246,7 @@ export const App: React.FC = () => {
 
     const lines = [
       `### SocioCheck Availability Report for @${target}`,
-      `Total Platforms: ${PLATFORMS.length} | Checked at: ${new Date().toLocaleTimeString()}`,
+      `Total Networks: ${PLATFORMS.length} | Checked at: ${new Date().toLocaleTimeString()}`,
       '',
       `**Summary:**`,
       `- Available: ${counts.available}`,
@@ -266,7 +262,7 @@ export const App: React.FC = () => {
       lines.push(`- [${statusLabel}] ${p.name}: ${p.profileUrl(target)}`);
     });
 
-    lines.push('', 'Generated with SocioCheck macOS Edition.');
+    lines.push('', 'Checked via SocioCheck — Wise Design System Edition.');
 
     navigator.clipboard.writeText(lines.join('\n'));
     addToast('Report copied to clipboard');
@@ -300,37 +296,45 @@ export const App: React.FC = () => {
   const hasResults = Object.keys(results).length > 0;
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-sans selection:bg-zinc-900 selection:text-white">
-      {/* macOS Style Sticky Header */}
+    <div className="min-h-screen bg-wise-canvas-soft flex flex-col font-sans text-wise-ink selection:bg-wise-primary selection:text-wise-ink">
+      {/* Wise Style Sticky Navigation Bar */}
       <Header onReset={handleClear} hasSearched={hasResults} />
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col">
-        {/* Hero Section */}
-        <div className="text-center mt-1 sm:mt-2 mb-2">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 mb-1.5">
-            Claim Your Identity Online
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto font-normal">
-            Real-time live availability verification across 15 popular social networks.
+      {/* Hero Band — Wise Canvas Soft Surface with Heavy Weight 900 Display */}
+      <section className="w-full bg-wise-canvas-soft pt-10 sm:pt-16 pb-8 sm:pb-12 border-b border-wise-ink/5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-5 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-wise-primary" />
+            <span>Fast, universal handle auditing</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-wise-ink tracking-tight font-sans leading-[0.98] mb-4">
+            One handle.<br className="hidden sm:inline" /> Every network.
+          </h1>
+
+          <p className="text-base sm:text-lg text-wise-body max-w-xl mx-auto font-normal leading-relaxed mb-8">
+            Check availability across the world’s leading social networks in real time — with instant typing and zero friction.
           </p>
+
+          {/* Interactive Handle Search Card (Wise currency-converter-card archetype) */}
+          <SearchBar
+            username={username}
+            onChange={setUsername}
+            onCheck={() => runAvailabilityCheck(username)}
+            onClear={handleClear}
+            isLoading={isChecking}
+            onQuickSelect={handleQuickSelect}
+            onShowToast={addToast}
+          />
         </div>
+      </section>
 
-        {/* Primary Search Bar with automatic typing search */}
-        <SearchBar
-          username={username}
-          onChange={setUsername}
-          onCheck={() => runAvailabilityCheck(username)}
-          onClear={handleClear}
-          isLoading={isChecking}
-          onQuickSelect={handleQuickSelect}
-          onShowToast={addToast}
-        />
-
+      {/* Main Content Area */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 flex flex-col">
         {/* Results Section */}
         {hasResults && (
-          <div className="mt-2 animate-in fade-in duration-300">
-            {/* Summary Statistics Card */}
+          <div className="animate-in fade-in duration-300">
+            {/* Summary Banner Card */}
             <SummaryBanner
               username={lastCheckedUsername || username}
               counts={counts}
@@ -360,7 +364,7 @@ export const App: React.FC = () => {
 
             {/* Grid of Platform Cards */}
             {filteredPlatforms.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 pb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-12">
                 {filteredPlatforms.map((platform) => (
                   <PlatformCard
                     key={platform.id}
@@ -374,17 +378,18 @@ export const App: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12 bg-white border border-dashed border-zinc-200 rounded-2xl my-4">
-                <p className="text-sm font-medium text-zinc-700">No platforms match your filter</p>
+              <div className="text-center py-16 bg-wise-canvas border border-dashed border-wise-ink/15 rounded-wise-xl my-4">
+                <p className="text-base font-bold text-wise-ink">No networks match your filter</p>
+                <p className="text-xs text-wise-mute mt-1">Try resetting the status filter or search query</p>
                 <button
                   onClick={() => {
                     setActiveStatus('all');
                     setActiveCategory('all');
                     setSearchQuery('');
                   }}
-                  className="mt-2.5 px-3 py-1 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors"
+                  className="mt-4 px-4 py-2 rounded-wise-pill bg-wise-ink text-wise-canvas text-xs font-semibold hover:bg-wise-ink/90 transition-colors"
                 >
-                  Reset Filters
+                  Reset filters
                 </button>
               </div>
             )}
@@ -393,17 +398,17 @@ export const App: React.FC = () => {
 
         {/* Initial Empty State / Platform Grid */}
         {!hasResults && (
-          <div className="mt-4 pb-12">
-            <div className="flex items-center justify-between mb-3 px-1">
-              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                15 Supported Networks
+          <div className="pb-12">
+            <div className="flex items-center justify-between mb-4 px-1">
+              <span className="text-xs font-black text-wise-body uppercase tracking-wider">
+                15 Global Networks Supported
               </span>
-              <span className="text-xs text-emerald-600 font-medium">
-                Type above to auto-check
+              <span className="text-xs text-wise-positive-deep font-semibold">
+                Type above to start live search
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {PLATFORMS.map((platform) => (
                 <PlatformCard
                   key={platform.id}
@@ -419,16 +424,27 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-zinc-200/80 bg-white/60 py-4 mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center sm:text-left">
-          <div className="flex items-center gap-2 justify-center">
-            <span className="font-semibold text-zinc-700">SocioCheck</span>
-            <span>•</span>
-            <span>Client-side, privacy-first handle availability checker</span>
+      {/* Wise Style Dark Footer Band (footer in DESIGN.md) */}
+      <footer className="w-full bg-wise-ink text-wise-canvas-soft py-12 px-6 sm:px-12 mt-auto border-t border-wise-ink">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-wise-md bg-wise-canvas flex items-center justify-center text-wise-ink font-black">
+              @
+            </div>
+            <div>
+              <span className="font-black text-wise-canvas text-base">SocioCheck</span>
+              <p className="text-xs text-wise-mute mt-0.5">
+                Client-side, privacy-preserving handle availability checker
+              </p>
+            </div>
           </div>
-          <div className="text-zinc-400 text-[11px]">
-            Real APIs for GitHub, GitLab, Dev.to, HackerNews, Bluesky + live verification
+
+          <div className="flex items-center gap-4 text-xs text-wise-mute">
+            <span>Wise Design Language System</span>
+            <span>•</span>
+            <span className="text-wise-primary font-semibold">15 Live APIs</span>
+            <span>•</span>
+            <span>Zero Tracking</span>
           </div>
         </div>
       </footer>

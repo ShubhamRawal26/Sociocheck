@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ShieldCheck } from 'lucide-react';
+import { Globe, RotateCcw } from 'lucide-react';
 
 interface HeaderProps {
   onReset?: () => void;
@@ -8,65 +8,49 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
   return (
-    <header className="w-full pt-8 pb-6 border-b border-zinc-200/70 bg-white/60 backdrop-blur-md sticky top-0 z-40">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between">
-          {/* macOS Window Controls & Branding */}
-          <div className="flex items-center gap-4">
-            {/* Window Dots */}
-            <div className="flex items-center gap-1.5 p-1 rounded-md bg-zinc-100/80 border border-zinc-200/60">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] border border-[#e0443e]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] border border-[#dea123]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] border border-[#1aab29]" />
-            </div>
-
-            <div className="h-4 w-px bg-zinc-200" />
-
-            {/* App Title */}
-            <div className="flex items-center gap-2.5 cursor-pointer" onClick={onReset}>
-              <div className="w-8 h-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center shadow-sm">
-                <span className="font-bold text-sm tracking-tight">@</span>
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <h1 className="text-base font-semibold text-zinc-900 tracking-tight leading-none">
-                    SocioCheck
-                  </h1>
-                  <span className="px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider bg-zinc-100 text-zinc-600 rounded border border-zinc-200/60 leading-none">
-                    Pro
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-500 font-normal mt-0.5 leading-none">
-                  Universal Social Username Checker
-                </p>
-              </div>
-            </div>
+    <header className="w-full bg-wise-canvas border-b border-wise-ink/10 sticky top-0 z-40 transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
+        {/* Wise Style Brand Logo */}
+        <div
+          className="flex items-center gap-3 cursor-pointer select-none group"
+          onClick={onReset}
+        >
+          {/* Logo mark with Wise primary green accent */}
+          <div className="w-9 h-9 rounded-wise-md bg-wise-ink flex items-center justify-center relative overflow-hidden transition-transform group-hover:scale-105">
+            <span className="font-black text-wise-primary text-base tracking-tighter leading-none">
+              @
+            </span>
           </div>
 
-          {/* Right Status / Trust Badges */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100/70 border border-zinc-200/60 text-xs text-zinc-600">
-              <ShieldCheck size={14} className="text-emerald-600" />
-              <span className="font-medium">Strict Verification</span>
-            </div>
-
-            {hasSearched && (
-              <button
-                onClick={onReset}
-                className="text-xs font-medium text-zinc-500 hover:text-zinc-900 px-2.5 py-1 rounded-lg hover:bg-zinc-100 transition-colors"
-              >
-                Reset
-              </button>
-            )}
-
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-900 text-white text-xs font-medium shadow-sm">
-              <Sparkles size={13} className="text-amber-300" />
-              <span>macOS Edition</span>
-            </div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-xl font-black text-wise-ink tracking-tight font-sans">
+              sociocheck
+            </span>
+            <span className="hidden sm:inline-block text-[11px] font-semibold text-wise-body uppercase tracking-wider">
+              / global
+            </span>
           </div>
+        </div>
+
+        {/* Right side navigation & status badges */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-semibold">
+            <Globe size={13} className="text-wise-positive-deep shrink-0" />
+            <span>15 networks live</span>
+          </div>
+
+          {hasSearched && (
+            <button
+              onClick={onReset}
+              className="flex items-center gap-1 px-3 py-1 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-pill transition-colors"
+              title="Reset query"
+            >
+              <RotateCcw size={12} />
+              <span className="hidden xs:inline">Reset</span>
+            </button>
+          )}
         </div>
       </div>
     </header>
   );
 };
-
