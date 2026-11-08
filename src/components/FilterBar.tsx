@@ -79,7 +79,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold transition-all shrink-0 ${
                 activeStatus === 'shield_protected'
                   ? 'bg-amber-600 text-white shadow-xs'
-                  : 'bg-wise-canvas text-amber-800 hover:bg-amber-50 border border-amber-200'
+                  : 'bg-wise-canvas text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60'
               }`}
             >
               <ShieldAlert size={13} />
@@ -93,7 +93,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold transition-all shrink-0 ${
                 activeStatus === 'invalid'
                   ? 'bg-wise-negative text-wise-canvas shadow-xs'
-                  : 'bg-wise-canvas text-wise-negative hover:bg-wise-negative-bg/10 border border-wise-negative/20'
+                  : 'bg-wise-canvas text-wise-negative dark:text-red-400 hover:bg-wise-negative-bg/10 dark:hover:bg-red-950/30 border border-wise-negative/20 dark:border-red-900/40'
               }`}
             >
               <AlertTriangle size={13} />

@@ -45,7 +45,7 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         {/* Left: Checked Handle and Headline */}
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-wise-xl bg-wise-ink text-wise-primary flex items-center justify-center font-black text-2xl shrink-0">
+          <div className="w-14 h-14 rounded-wise-xl bg-[#0e0f0c] dark:bg-[#1f2127] border border-transparent dark:border-white/10 text-wise-primary flex items-center justify-center font-black text-2xl shrink-0 shadow-xs">
             @
           </div>
           <div>
@@ -89,8 +89,8 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
 
           {/* Direct Check / Bot Shield */}
           {counts.shieldProtected > 0 && (
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-amber-50 text-amber-800 text-sm font-semibold border border-amber-200">
-              <ShieldAlert size={15} className="text-amber-600" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-sm font-semibold border border-amber-200 dark:border-amber-800/60">
+              <ShieldAlert size={15} className="text-amber-600 dark:text-amber-400" />
               <span className="font-black text-base">{counts.shieldProtected}</span>
               <span>Direct Check</span>
             </div>

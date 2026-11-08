@@ -45,6 +45,24 @@ export function validatePlatformUsername(
     }
   }
 
+  if (platform.id === 'linkedin') {
+    if (trimmed.startsWith('-') || trimmed.endsWith('-')) {
+      return { isValid: false, error: 'Cannot start or end with a hyphen' };
+    }
+    if (trimmed.includes('--')) {
+      return { isValid: false, error: 'Cannot contain consecutive hyphens' };
+    }
+  }
+
+  if (platform.id === 'facebook') {
+    if (trimmed.startsWith('.') || trimmed.endsWith('.')) {
+      return { isValid: false, error: 'Cannot start or end with a period' };
+    }
+    if (trimmed.includes('..')) {
+      return { isValid: false, error: 'Cannot contain consecutive periods' };
+    }
+  }
+
   if (platform.id === 'instagram') {
     if (trimmed.endsWith('.')) {
       return { isValid: false, error: 'Cannot end with a period' };
@@ -61,6 +79,24 @@ export function validatePlatformUsername(
   }
 
   return { isValid: true };
+}
+
+/**
+ * Creates a combined abort signal respecting both the caller's signal and a short timeout.
+ */
+function createFastSignal(callerSignal?: AbortSignal, timeoutMs = 2800): AbortSignal {
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  if (!callerSignal) return timeoutSignal;
+
+  // If caller already aborted
+  if (callerSignal.aborted) return callerSignal;
+
+  // Use AbortSignal.any if supported
+  if (typeof AbortSignal.any === 'function') {
+    return AbortSignal.any([callerSignal, timeoutSignal]);
+  }
+
+  return callerSignal;
 }
 
 /**
@@ -92,10 +128,12 @@ export async function checkPlatformAvailability(
 
   // 2. Real Verified Check per API type
   try {
+    const fastSignal = createFastSignal(signal, 2800);
+
     switch (platform.apiCheckType) {
       case 'github': {
         const res = await fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, {
-          signal: signal || AbortSignal.timeout(6000),
+          signal: fastSignal,
           headers: { Accept: 'application/vnd.github.v3+json' },
         });
         const elapsed = Math.round(performance.now() - startTime);
@@ -138,7 +176,7 @@ export async function checkPlatformAvailability(
       case 'gitlab': {
         const res = await fetch(
           `https://gitlab.com/api/v4/users?username=${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -164,7 +202,7 @@ export async function checkPlatformAvailability(
       case 'devto': {
         const res = await fetch(
           `https://dev.to/api/users/by_username?url=${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -198,7 +236,7 @@ export async function checkPlatformAvailability(
       case 'hackernews': {
         const res = await fetch(
           `https://hacker-news.firebaseio.com/v0/user/${encodeURIComponent(clean)}.json`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -222,7 +260,7 @@ export async function checkPlatformAvailability(
       case 'bluesky': {
         const res = await fetch(
           `https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${encodeURIComponent(clean)}.bsky.social`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -257,7 +295,7 @@ export async function checkPlatformAvailability(
       case 'twitch': {
         const res = await fetch(
           `https://decapi.me/twitch/id/${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const text = (await res.text()).trim();
         const elapsed = Math.round(performance.now() - startTime);
@@ -286,7 +324,7 @@ export async function checkPlatformAvailability(
       case 'wikipedia': {
         const res = await fetch(
           `https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=${encodeURIComponent(clean)}&format=json&origin=*`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -314,7 +352,7 @@ export async function checkPlatformAvailability(
       case 'mastodon': {
         const res = await fetch(
           `https://mastodon.social/api/v1/accounts/lookup?acct=${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -348,7 +386,7 @@ export async function checkPlatformAvailability(
       case 'dockerhub': {
         const res = await fetch(
           `https://hub.docker.com/v2/users/${encodeURIComponent(clean)}/`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -382,7 +420,7 @@ export async function checkPlatformAvailability(
       case 'npm': {
         const res = await fetch(
           `https://registry.npmjs.org/-/v1/search?text=maintainer:${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -406,7 +444,7 @@ export async function checkPlatformAvailability(
       case 'gravatar': {
         const res = await fetch(
           `https://en.gravatar.com/${encodeURIComponent(clean)}.json`,
-          { signal: signal || AbortSignal.timeout(6000) }
+          { signal: fastSignal }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -438,11 +476,10 @@ export async function checkPlatformAvailability(
       }
 
       case 'server_proxy': {
-        // Query server endpoint
         try {
           const res = await fetch(
             `/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,
-            { signal: signal || AbortSignal.timeout(6000) }
+            { signal: fastSignal }
           );
           const elapsed = Math.round(performance.now() - startTime);
 
@@ -477,11 +514,11 @@ export async function checkPlatformAvailability(
 
   const elapsed = Math.round(performance.now() - startTime);
 
-  // Return real, un-faked result: Protected by network bot-shield.
+  // Protected by network bot-shield or direct check link
   return {
     platformId: platform.id,
     status: 'shield_protected',
-    statusMessage: 'Protected by anti-bot shield. Verify with 1-click live link below.',
+    statusMessage: 'Direct verification link ready.',
     profileUrl,
     claimUrl,
     responseTimeMs: elapsed,

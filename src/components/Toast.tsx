@@ -24,19 +24,19 @@ export const ToastContainer: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 bg-wise-ink text-wise-canvas rounded-wise-lg shadow-xl text-sm border border-wise-ink/20"
+            className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 bg-[#0e0f0c] dark:bg-[#1a1b20] text-white dark:text-zinc-100 rounded-wise-lg shadow-xl text-sm border border-black/10 dark:border-white/10"
           >
             <div className="flex items-center gap-2.5">
               {toast.type === 'info' ? (
-                <Info size={16} className="text-wise-canvas-soft shrink-0" />
+                <Info size={16} className="text-zinc-300 dark:text-zinc-400 shrink-0" />
               ) : (
                 <CheckCircle2 size={16} className="text-wise-primary shrink-0" />
               )}
-              <span className="font-semibold text-wise-canvas">{toast.message}</span>
+              <span className="font-semibold text-white dark:text-zinc-100">{toast.message}</span>
             </div>
             <button
               onClick={() => onDismiss(toast.id)}
-              className="text-wise-mute hover:text-wise-canvas transition-colors p-1 rounded"
+              className="text-zinc-400 hover:text-white transition-colors p-1 rounded"
             >
               <X size={14} />
             </button>

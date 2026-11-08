@@ -34,6 +34,7 @@ function platformCheckPlugin(): Plugin {
             try {
               const probe = await fetch(`https://www.youtube.com/@${encodeURIComponent(username)}`, {
                 redirect: 'manual',
+                signal: AbortSignal.timeout(2500),
               });
               statusCode = probe.status;
               if (probe.status === 200) {
@@ -51,6 +52,7 @@ function platformCheckPlugin(): Plugin {
             try {
               const probe = await fetch(`https://${encodeURIComponent(username)}.substack.com`, {
                 redirect: 'manual',
+                signal: AbortSignal.timeout(2500),
               });
               statusCode = probe.status;
               if (probe.status === 200 || probe.status === 301 || probe.status === 302) {

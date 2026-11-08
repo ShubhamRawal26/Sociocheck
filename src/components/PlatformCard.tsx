@@ -13,14 +13,13 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { ExtendedPlatformConfig } from '../constants/platforms';
-import type { PlatformCheckResult, AvailabilityStatus } from '../types/platform';
+import type { PlatformCheckResult } from '../types/platform';
 
 interface PlatformCardProps {
   platform: ExtendedPlatformConfig;
   result?: PlatformCheckResult;
   username: string;
   isChecking: boolean;
-  onManualStatusChange: (platformId: string, status: AvailabilityStatus) => void;
   onShowToast: (msg: string) => void;
 }
 
@@ -29,7 +28,6 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
   result,
   username,
   isChecking,
-  onManualStatusChange,
   onShowToast,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -80,8 +78,8 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
 
       case 'shield_protected':
         return (
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-            <ShieldAlert size={13} className="text-amber-600" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200 dark:border-amber-800/60">
+            <ShieldAlert size={13} className="text-amber-600 dark:text-amber-400" />
             <span>Direct Check</span>
           </div>
         );
@@ -183,7 +181,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
           )}
 
           {currentStatus === 'shield_protected' && (
-            <p className="text-amber-800 font-medium">
+            <p className="text-amber-800 dark:text-amber-300 font-medium">
               Protected by anti-bot shield. Click below to verify directly on {platform.name}.
             </p>
           )}
@@ -240,42 +238,6 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
             <ExternalLink size={14} />
           </a>
         )}
-
-        {/* Manual Result Override */}
-        <div className="flex items-center justify-between text-[11px] text-wise-mute pt-1 px-1">
-          <span>Manual override:</span>
-          <div className="flex items-center gap-1.5 font-semibold">
-            <button
-              type="button"
-              onClick={() => {
-                onManualStatusChange(platform.id, 'available');
-                onShowToast(`Marked ${platform.name} as Available`);
-              }}
-              className={`px-2 py-0.5 rounded-wise-pill transition-colors ${
-                currentStatus === 'available'
-                  ? 'bg-wise-primary-pale text-wise-positive-deep'
-                  : 'hover:bg-wise-canvas-soft text-wise-body'
-              }`}
-            >
-              Available
-            </button>
-            <span>/</span>
-            <button
-              type="button"
-              onClick={() => {
-                onManualStatusChange(platform.id, 'taken');
-                onShowToast(`Marked ${platform.name} as Taken`);
-              }}
-              className={`px-2 py-0.5 rounded-wise-pill transition-colors ${
-                currentStatus === 'taken'
-                  ? 'bg-wise-ink text-wise-canvas'
-                  : 'hover:bg-wise-canvas-soft text-wise-body'
-              }`}
-            >
-              Taken
-            </button>
-          </div>
-        </div>
       </div>
     </motion.div>
   );

@@ -2,6 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --wise-canvas: 255 255 255;
+  --wise-canvas-soft: 232 235 230;
+  --wise-ink: 14 15 12;
+  --wise-body: 69 71 69;
+  --wise-mute: 134 134 133;
+  --wise-primary-pale: 226 246 213;
+  --wise-positive-deep: 5 77 40;
+  color-scheme: light;
+}
+
+/* Explicit class-based dark overrides ensuring 100% reliability */
+:root.dark,
+html.dark,
+body.dark,
+.dark {
+  --wise-canvas: 22 23 27;
+  --wise-canvas-soft: 14 15 17;
+  --wise-ink: 245 246 244;
+  --wise-body: 168 171 166;
+  --wise-mute: 110 113 108;
+  --wise-primary-pale: 30 46 23;
+  --wise-positive-deep: 159 232 112;
+  color-scheme: dark;
+}
+
+/* Direct bulletproof utility dark mode overrides */
+.dark body,
+html.dark body {
+  background-color: #0e0f11 !important;
+  color: #f5f6f4 !important;
+}
+
+.dark .bg-wise-canvas-soft {
+  background-color: #0e0f11 !important;
+}
+
+.dark .bg-wise-canvas {
+  background-color: #16171b !important;
+}
+
+.dark .text-wise-ink {
+  color: #f5f6f4 !important;
+}
+
+.dark .text-wise-body {
+  color: #a8aba6 !important;
+}
+
+.dark .text-wise-mute {
+  color: #72756f !important;
+}
+
+.dark .border-wise-ink\/10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .border-wise-ink\/15 {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark .border-wise-ink\/20 {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.dark .border-wise-ink\/5 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.dark .bg-wise-primary-pale {
+  background-color: rgba(159, 232, 112, 0.12) !important;
+}
+
+.dark .text-wise-positive-deep {
+  color: #9fe870 !important;
+}
+
 @layer base {
   body {
     @apply bg-wise-canvas-soft text-wise-ink antialiased selection:bg-wise-primary selection:text-wise-ink;
@@ -13,7 +90,7 @@
   }
 }
 
-/* Custom scrollbar for Wise Scandinavian fintech style */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -23,9 +100,19 @@
   background: #e8ebe6;
 }
 
+.dark ::-webkit-scrollbar-track,
+html.dark ::-webkit-scrollbar-track {
+  background: #0e0f11;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #c5edab;
   border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2e3138;
 }
 
 ::-webkit-scrollbar-thumb:hover {
