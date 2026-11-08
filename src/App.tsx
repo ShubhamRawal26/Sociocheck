@@ -82,8 +82,8 @@ export const App: React.FC = () => {
               ...prev,
               [platform.id]: {
                 platformId: platform.id,
-                status: 'available',
-                statusMessage: `Available to claim on ${platform.name}`,
+                status: 'shield_protected',
+                statusMessage: 'Direct check required',
                 profileUrl: platform.profileUrl(sanitized),
               },
             }));
@@ -160,8 +160,8 @@ export const App: React.FC = () => {
             verifiedDirectly: true,
             statusMessage:
               newStatus === 'available'
-                ? 'Manually marked available'
-                : 'Manually marked taken',
+                ? 'Manually confirmed available'
+                : 'Manually confirmed taken',
           },
         };
       });
@@ -194,6 +194,7 @@ export const App: React.FC = () => {
   const counts = useMemo(() => {
     let available = 0;
     let taken = 0;
+    let shieldProtected = 0;
     let invalid = 0;
 
     PLATFORMS.forEach((p) => {
@@ -201,6 +202,7 @@ export const App: React.FC = () => {
       if (!res) return;
       if (res.status === 'available') available++;
       else if (res.status === 'taken') taken++;
+      else if (res.status === 'shield_protected') shieldProtected++;
       else if (res.status === 'invalid') invalid++;
     });
 
@@ -208,6 +210,7 @@ export const App: React.FC = () => {
       total: PLATFORMS.length,
       available,
       taken,
+      shieldProtected,
       invalid,
     };
   }, [results]);
@@ -249,8 +252,9 @@ export const App: React.FC = () => {
       `Total Networks: ${PLATFORMS.length} | Checked at: ${new Date().toLocaleTimeString()}`,
       '',
       `**Summary:**`,
-      `- Available: ${counts.available}`,
-      `- Taken: ${counts.taken}`,
+      `- Verified Available: ${counts.available}`,
+      `- Verified Registered: ${counts.taken}`,
+      `- Direct Check Needed: ${counts.shieldProtected}`,
       `- Invalid Syntax: ${counts.invalid}`,
       '',
       `**Details:**`,
@@ -259,10 +263,11 @@ export const App: React.FC = () => {
     PLATFORMS.forEach((p) => {
       const res = results[p.id];
       const statusLabel = res?.status ? res.status.toUpperCase() : 'READY';
-      lines.push(`- [${statusLabel}] ${p.name}: ${p.profileUrl(target)}`);
+      const liveTag = res?.verifiedLive ? ' (Verified Live API)' : '';
+      lines.push(`- [${statusLabel}] ${p.name}${liveTag}: ${p.profileUrl(target)}`);
     });
 
-    lines.push('', 'Checked via SocioCheck — Wise Design System Edition.');
+    lines.push('', 'Verified via SocioCheck — Zero Guesswork Engine.');
 
     navigator.clipboard.writeText(lines.join('\n'));
     addToast('Report copied to clipboard');
@@ -305,7 +310,7 @@ export const App: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-5 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-wise-primary" />
-            <span>Fast, universal handle auditing</span>
+            <span>Zero Guesswork • Verified Live APIs</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-wise-ink tracking-tight font-sans leading-[0.98] mb-4">
@@ -313,7 +318,7 @@ export const App: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-wise-body max-w-xl mx-auto font-normal leading-relaxed mb-8">
-            Check availability across the world’s leading social networks in real time — with instant typing and zero friction.
+            Check availability across {PLATFORMS.length} global networks with verified live APIs, exact HTTP response codes, and zero guesswork.
           </p>
 
           {/* Interactive Handle Search Card (Wise currency-converter-card archetype) */}
@@ -401,10 +406,10 @@ export const App: React.FC = () => {
           <div className="pb-12">
             <div className="flex items-center justify-between mb-4 px-1">
               <span className="text-xs font-black text-wise-body uppercase tracking-wider">
-                15 Global Networks Supported
+                {PLATFORMS.length} Global Networks Supported
               </span>
               <span className="text-xs text-wise-positive-deep font-semibold">
-                Type above to start live search
+                Type above for verified live search
               </span>
             </div>
 
@@ -424,7 +429,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Wise Style Dark Footer Band (footer in DESIGN.md) */}
+      {/* Wise Style Dark Footer Band */}
       <footer className="w-full bg-wise-ink text-wise-canvas-soft py-12 px-6 sm:px-12 mt-auto border-t border-wise-ink">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
           <div className="flex items-center gap-3">
@@ -434,7 +439,7 @@ export const App: React.FC = () => {
             <div>
               <span className="font-black text-wise-canvas text-base">SocioCheck</span>
               <p className="text-xs text-wise-mute mt-0.5">
-                Client-side, privacy-preserving handle availability checker
+                Real-time verified handle availability checker — zero guesswork
               </p>
             </div>
           </div>
@@ -442,7 +447,7 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-4 text-xs text-wise-mute">
             <span>Wise Design Language System</span>
             <span>•</span>
-            <span className="text-wise-primary font-semibold">15 Live APIs</span>
+            <span className="text-wise-primary font-semibold">{PLATFORMS.length} Live Networks</span>
             <span>•</span>
             <span>Zero Tracking</span>
           </div>

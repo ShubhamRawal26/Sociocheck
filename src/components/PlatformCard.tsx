@@ -9,6 +9,8 @@ import {
   AlertTriangle,
   Loader2,
   ArrowUpRight,
+  ShieldCheck,
+  ShieldAlert,
 } from 'lucide-react';
 import type { ExtendedPlatformConfig } from '../constants/platforms';
 import type { PlatformCheckResult, AvailabilityStatus } from '../types/platform';
@@ -72,7 +74,15 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         return (
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs font-semibold border border-wise-ink/10">
             <XCircle size={13} className="text-wise-mute" />
-            <span>Taken</span>
+            <span>Registered</span>
+          </div>
+        );
+
+      case 'shield_protected':
+        return (
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+            <ShieldAlert size={13} className="text-amber-600" />
+            <span>Direct Check</span>
           </div>
         );
 
@@ -103,25 +113,25 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
       transition={{ duration: 0.18 }}
       className={`relative flex flex-col justify-between p-6 rounded-wise-xl bg-wise-canvas border transition-all duration-200 ${
         currentStatus === 'available'
-          ? 'border-wise-primary-neutral shadow-[0_4px_16px_rgba(159,232,112,0.12)]'
+          ? 'border-wise-primary-neutral shadow-[0_4px_16px_rgba(159,232,112,0.14)]'
           : 'border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.03)] hover:border-wise-ink/20'
       }`}
     >
       <div>
-        {/* Top Header: Platform Icon, Name, Category & Wise Status Badge */}
+        {/* Top Header: Platform Icon, Name, Category & Status Badge */}
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3 min-w-0">
             {/* Platform Icon Box */}
-            <div
-              className="w-11 h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink"
-            >
+            <div className="w-11 h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink">
               <Icon size={22} />
             </div>
 
             <div className="min-w-0">
-              <h3 className="font-black text-wise-ink text-base tracking-tight truncate leading-tight font-sans">
-                {platform.name}
-              </h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="font-black text-wise-ink text-base tracking-tight truncate leading-tight font-sans">
+                  {platform.name}
+                </h3>
+              </div>
               <span className="text-xs font-medium text-wise-mute capitalize block leading-tight mt-0.5">
                 {platform.category}
               </span>
@@ -130,6 +140,17 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
 
           {getStatusBadge()}
         </div>
+
+        {/* Verification Source Tag */}
+        {result?.verifiedLive && (
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-wise-positive-deep mb-2.5 bg-wise-primary-pale/60 px-2 py-0.5 rounded-wise-sm w-fit">
+            <ShieldCheck size={12} className="text-wise-positive" />
+            <span>Verified via {platform.verificationSource || 'Live API'}</span>
+            {result.responseTimeMs && (
+              <span className="text-wise-mute font-normal font-mono">({result.responseTimeMs}ms)</span>
+            )}
+          </div>
+        )}
 
         {/* Profile URL Preview Band */}
         <div className="mb-3.5">
@@ -151,13 +172,19 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         <div className="mb-4 text-xs min-h-[32px] flex items-center">
           {currentStatus === 'available' && (
             <p className="text-wise-positive-deep font-semibold">
-              Available to claim right now on {platform.name}.
+              Confirmed available to register on {platform.name}.
             </p>
           )}
 
           {currentStatus === 'taken' && (
             <p className="text-wise-body font-normal">
               An account with this handle is registered on {platform.name}.
+            </p>
+          )}
+
+          {currentStatus === 'shield_protected' && (
+            <p className="text-amber-800 font-medium">
+              Protected by anti-bot shield. Click below to verify directly on {platform.name}.
             </p>
           )}
 
@@ -168,7 +195,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
           )}
 
           {currentStatus === 'checking' && (
-            <p className="text-wise-mute italic">Querying network availability...</p>
+            <p className="text-wise-mute italic">Querying real live status...</p>
           )}
 
           {currentStatus === 'idle' && (
@@ -191,6 +218,16 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
           >
             <span>Claim handle</span>
             <ArrowUpRight size={15} />
+          </a>
+        ) : currentStatus === 'shield_protected' ? (
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold active:scale-[0.98] transition-all shadow-xs"
+          >
+            <span>Verify on {platform.name}</span>
+            <ExternalLink size={14} />
           </a>
         ) : (
           <a

@@ -3,7 +3,7 @@ export type AvailabilityStatus =
   | 'checking'
   | 'available'
   | 'taken'
-  | 'unable_to_verify'
+  | 'shield_protected'
   | 'invalid';
 
 export type PlatformCategory = 'all' | 'social' | 'developer' | 'content';
@@ -16,6 +16,21 @@ export interface PlatformRules {
   notes?: string;
 }
 
+export type ApiCheckType =
+  | 'github'
+  | 'gitlab'
+  | 'devto'
+  | 'hackernews'
+  | 'bluesky'
+  | 'twitch'
+  | 'wikipedia'
+  | 'mastodon'
+  | 'dockerhub'
+  | 'gravatar'
+  | 'npm'
+  | 'server_proxy'
+  | 'direct_check';
+
 export interface PlatformConfig {
   id: string;
   name: string;
@@ -23,8 +38,8 @@ export interface PlatformConfig {
   rules: PlatformRules;
   profileUrl: (username: string) => string;
   claimUrl?: (username: string) => string;
-  color?: string; // Subtle brand accent
-  apiCheckType: 'github' | 'gitlab' | 'devto' | 'hackernews' | 'bluesky' | 'reddit' | 'cors_probe';
+  apiCheckType: ApiCheckType;
+  verificationSource?: string;
 }
 
 export interface PlatformCheckResult {
@@ -36,5 +51,5 @@ export interface PlatformCheckResult {
   responseTimeMs?: number;
   statusCode?: number;
   verifiedDirectly?: boolean;
+  verifiedLive?: boolean;
 }
-

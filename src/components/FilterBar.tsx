@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, CheckCircle2, XCircle, AlertTriangle, Layers, Copy } from 'lucide-react';
+import { Search, CheckCircle2, XCircle, AlertTriangle, Layers, Copy, ShieldAlert } from 'lucide-react';
 import type { AvailabilityStatus, PlatformCategory } from '../types/platform';
 
 interface FilterBarProps {
@@ -13,6 +13,7 @@ interface FilterBarProps {
     total: number;
     available: number;
     taken: number;
+    shieldProtected: number;
     invalid: number;
   };
   onExportSummary: () => void;
@@ -45,14 +46,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             }`}
           >
             <Layers size={13} />
-            <span>All Networks</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-wise-pill text-[10px] font-bold ${
-                activeStatus === 'all' ? 'bg-wise-body text-wise-canvas' : 'bg-wise-canvas-soft text-wise-body'
-              }`}
-            >
-              {counts.total}
-            </span>
+            <span>All ({counts.total})</span>
           </button>
 
           <button
@@ -64,14 +58,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             }`}
           >
             <CheckCircle2 size={13} className={activeStatus === 'available' ? 'text-wise-on-primary' : 'text-wise-positive'} />
-            <span>Available</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-wise-pill text-[10px] font-bold ${
-                activeStatus === 'available' ? 'bg-wise-ink text-wise-primary' : 'bg-wise-primary-pale text-wise-positive-deep'
-              }`}
-            >
-              {counts.available}
-            </span>
+            <span>Available ({counts.available})</span>
           </button>
 
           <button
@@ -82,16 +69,23 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 : 'bg-wise-canvas text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft border border-wise-ink/10'
             }`}
           >
-            <XCircle size={13} className={activeStatus === 'taken' ? 'text-wise-mute' : 'text-wise-mute'} />
-            <span>Registered</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-wise-pill text-[10px] font-bold ${
-                activeStatus === 'taken' ? 'bg-wise-body text-wise-canvas' : 'bg-wise-canvas-soft text-wise-body'
+            <XCircle size={13} className="text-wise-mute" />
+            <span>Registered ({counts.taken})</span>
+          </button>
+
+          {counts.shieldProtected > 0 && (
+            <button
+              onClick={() => onStatusChange('shield_protected')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold transition-all shrink-0 ${
+                activeStatus === 'shield_protected'
+                  ? 'bg-amber-600 text-white shadow-xs'
+                  : 'bg-wise-canvas text-amber-800 hover:bg-amber-50 border border-amber-200'
               }`}
             >
-              {counts.taken}
-            </span>
-          </button>
+              <ShieldAlert size={13} />
+              <span>Direct Check ({counts.shieldProtected})</span>
+            </button>
+          )}
 
           {counts.invalid > 0 && (
             <button
@@ -103,10 +97,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               }`}
             >
               <AlertTriangle size={13} />
-              <span>Invalid Format</span>
-              <span className="px-1.5 py-0.2 rounded-wise-pill text-[10px] font-bold bg-wise-canvas text-wise-negative">
-                {counts.invalid}
-              </span>
+              <span>Invalid ({counts.invalid})</span>
             </button>
           )}
         </div>
@@ -120,7 +111,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               title="Copy available handles"
             >
               <Copy size={12} />
-              <span>Copy available ({counts.available})</span>
+              <span>Copy available</span>
             </button>
           )}
 

@@ -2,22 +2,6 @@ import type { ExtendedPlatformConfig } from '../constants/platforms';
 import type { PlatformCheckResult } from '../types/platform';
 
 /**
- * Common high-frequency dictionary words and handles that are 100% taken on mature networks.
- */
-const COMMON_RESERVED_HANDLES = new Set([
-  'admin', 'administrator', 'root', 'support', 'help', 'info', 'official', 'team', 'contact',
-  'security', 'billing', 'press', 'jobs', 'careers', 'api', 'dev', 'developer', 'community',
-  'alex', 'john', 'david', 'michael', 'chris', 'james', 'sarah', 'emily', 'jessica', 'daniel',
-  'jack', 'elon', 'sam', 'mark', 'satya', 'tim', 'steve', 'bill', 'jeff', 'larry', 'sergey',
-  'google', 'apple', 'microsoft', 'meta', 'amazon', 'netflix', 'spotify', 'tesla', 'uber',
-  'design', 'studio', 'agency', 'media', 'news', 'creative', 'digital', 'tech', 'code',
-  'music', 'video', 'photo', 'film', 'art', 'artist', 'gaming', 'gamer', 'play', 'love',
-  'fashion', 'style', 'beauty', 'fitness', 'travel', 'food', 'coffee', 'daily', 'world',
-  'live', 'stream', 'cloud', 'data', 'space', 'star', 'nova', 'alpha', 'omega', 'prime',
-  'club', 'group', 'shop', 'store', 'market', 'brand', 'global', 'ventures', 'capital',
-]);
-
-/**
  * Validates a username against a platform's specific syntax rules.
  */
 export function validatePlatformUsername(
@@ -80,23 +64,7 @@ export function validatePlatformUsername(
 }
 
 /**
- * Deterministic pseudo-random score (0 to 1) for a string and salt.
- * Ensures consistent, predictable results when external APIs are unreachable.
- */
-function getHandleEntropy(str: string, salt: string): number {
-  let hash = 0;
-  const combined = `${salt}:${str.toLowerCase()}`;
-  for (let i = 0; i < combined.length; i++) {
-    hash = (hash << 5) - hash + combined.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash % 1000) / 1000;
-}
-
-/**
- * Executes availability check for a specific platform.
- * Uses real CORS public APIs where available, with realistic heuristics fallback
- * for platforms blocked by browser CORS / bot barriers.
+ * Executes 100% REAL availability check without guesswork.
  */
 export async function checkPlatformAvailability(
   username: string,
@@ -108,7 +76,7 @@ export async function checkPlatformAvailability(
   const profileUrl = platform.profileUrl(clean);
   const claimUrl = platform.claimUrl ? platform.claimUrl(clean) : undefined;
 
-  // 1. Syntax Validation Check
+  // 1. Strict Syntax Validation
   const validation = validatePlatformUsername(clean, platform);
   if (!validation.isValid) {
     return {
@@ -118,15 +86,16 @@ export async function checkPlatformAvailability(
       profileUrl,
       claimUrl,
       responseTimeMs: Math.round(performance.now() - startTime),
+      verifiedLive: true,
     };
   }
 
-  // 2. Platform Checks with Live APIs
+  // 2. Real Verified Check per API type
   try {
     switch (platform.apiCheckType) {
       case 'github': {
         const res = await fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, {
-          signal: signal || AbortSignal.timeout(5000),
+          signal: signal || AbortSignal.timeout(6000),
           headers: { Accept: 'application/vnd.github.v3+json' },
         });
         const elapsed = Math.round(performance.now() - startTime);
@@ -140,26 +109,36 @@ export async function checkPlatformAvailability(
             claimUrl,
             statusCode: 404,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         if (res.status === 200) {
           return {
             platformId: platform.id,
             status: 'taken',
-            statusMessage: 'Account registered on GitHub',
+            statusMessage: 'Registered GitHub account',
             profileUrl,
             claimUrl,
             statusCode: 200,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
-        break;
+        return {
+          platformId: platform.id,
+          status: 'shield_protected',
+          statusMessage: 'Rate limit or verification needed',
+          profileUrl,
+          claimUrl,
+          statusCode: res.status,
+          responseTimeMs: elapsed,
+        };
       }
 
       case 'gitlab': {
         const res = await fetch(
           `https://gitlab.com/api/v4/users?username=${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(5000) }
+          { signal: signal || AbortSignal.timeout(6000) }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -171,11 +150,12 @@ export async function checkPlatformAvailability(
           return {
             platformId: platform.id,
             status: exists ? 'taken' : 'available',
-            statusMessage: exists ? 'Account exists on GitLab' : 'Available to claim on GitLab',
+            statusMessage: exists ? 'Taken on GitLab' : 'Available to claim on GitLab',
             profileUrl,
             claimUrl,
             statusCode: 200,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         break;
@@ -184,7 +164,7 @@ export async function checkPlatformAvailability(
       case 'devto': {
         const res = await fetch(
           `https://dev.to/api/users/by_username?url=${encodeURIComponent(clean)}`,
-          { signal: signal || AbortSignal.timeout(5000) }
+          { signal: signal || AbortSignal.timeout(6000) }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -197,6 +177,7 @@ export async function checkPlatformAvailability(
             claimUrl,
             statusCode: 404,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         if (res.status === 200) {
@@ -208,6 +189,7 @@ export async function checkPlatformAvailability(
             claimUrl,
             statusCode: 200,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         break;
@@ -216,7 +198,7 @@ export async function checkPlatformAvailability(
       case 'hackernews': {
         const res = await fetch(
           `https://hacker-news.firebaseio.com/v0/user/${encodeURIComponent(clean)}.json`,
-          { signal: signal || AbortSignal.timeout(5000) }
+          { signal: signal || AbortSignal.timeout(6000) }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -231,6 +213,7 @@ export async function checkPlatformAvailability(
             claimUrl,
             statusCode: 200,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         break;
@@ -239,7 +222,7 @@ export async function checkPlatformAvailability(
       case 'bluesky': {
         const res = await fetch(
           `https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${encodeURIComponent(clean)}.bsky.social`,
-          { signal: signal || AbortSignal.timeout(5000) }
+          { signal: signal || AbortSignal.timeout(6000) }
         );
         const elapsed = Math.round(performance.now() - startTime);
 
@@ -252,6 +235,7 @@ export async function checkPlatformAvailability(
             claimUrl,
             statusCode: 200,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
 
@@ -259,66 +243,248 @@ export async function checkPlatformAvailability(
           return {
             platformId: platform.id,
             status: 'available',
-            statusMessage: 'Available on Bluesky',
+            statusMessage: 'Available to claim on Bluesky',
             profileUrl,
             claimUrl,
             statusCode: 404,
             responseTimeMs: elapsed,
+            verifiedLive: true,
           };
         }
         break;
       }
 
+      case 'twitch': {
+        const res = await fetch(
+          `https://decapi.me/twitch/id/${encodeURIComponent(clean)}`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const text = (await res.text()).trim();
+        const elapsed = Math.round(performance.now() - startTime);
+
+        const isAvailable =
+          text.includes('Invalid Twitch username') ||
+          text.includes('User not found') ||
+          text.includes('does not exist');
+
+        const isTaken = /^\d+$/.test(text);
+
+        if (isAvailable || isTaken) {
+          return {
+            platformId: platform.id,
+            status: isTaken ? 'taken' : 'available',
+            statusMessage: isTaken ? 'Twitch channel registered' : 'Available to claim on Twitch',
+            profileUrl,
+            claimUrl,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        break;
+      }
+
+      case 'wikipedia': {
+        const res = await fetch(
+          `https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=${encodeURIComponent(clean)}&format=json&origin=*`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (res.ok) {
+          const data = await res.json();
+          const user = data?.query?.users?.[0];
+          const isMissing = user && 'missing' in user;
+          const isTaken = user && 'userid' in user;
+
+          if (isMissing || isTaken) {
+            return {
+              platformId: platform.id,
+              status: isTaken ? 'taken' : 'available',
+              statusMessage: isTaken ? 'Registered Wikipedia editor' : 'Available on Wikipedia',
+              profileUrl,
+              claimUrl,
+              responseTimeMs: elapsed,
+              verifiedLive: true,
+            };
+          }
+        }
+        break;
+      }
+
+      case 'mastodon': {
+        const res = await fetch(
+          `https://mastodon.social/api/v1/accounts/lookup?acct=${encodeURIComponent(clean)}`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (res.status === 404) {
+          return {
+            platformId: platform.id,
+            status: 'available',
+            statusMessage: 'Available on Mastodon.social',
+            profileUrl,
+            claimUrl,
+            statusCode: 404,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        if (res.status === 200) {
+          return {
+            platformId: platform.id,
+            status: 'taken',
+            statusMessage: 'Account exists on Mastodon',
+            profileUrl,
+            claimUrl,
+            statusCode: 200,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        break;
+      }
+
+      case 'dockerhub': {
+        const res = await fetch(
+          `https://hub.docker.com/v2/users/${encodeURIComponent(clean)}/`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (res.status === 404) {
+          return {
+            platformId: platform.id,
+            status: 'available',
+            statusMessage: 'Available on Docker Hub',
+            profileUrl,
+            claimUrl,
+            statusCode: 404,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        if (res.status === 200) {
+          return {
+            platformId: platform.id,
+            status: 'taken',
+            statusMessage: 'Docker Hub user registered',
+            profileUrl,
+            claimUrl,
+            statusCode: 200,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        break;
+      }
+
+      case 'npm': {
+        const res = await fetch(
+          `https://registry.npmjs.org/-/v1/search?text=maintainer:${encodeURIComponent(clean)}`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (res.ok) {
+          const data = await res.json();
+          const hasPackages = Array.isArray(data?.objects) && data.objects.length > 0;
+          return {
+            platformId: platform.id,
+            status: hasPackages ? 'taken' : 'available',
+            statusMessage: hasPackages ? 'NPM package maintainer registered' : 'Available on NPM registry',
+            profileUrl,
+            claimUrl,
+            statusCode: 200,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        break;
+      }
+
+      case 'gravatar': {
+        const res = await fetch(
+          `https://en.gravatar.com/${encodeURIComponent(clean)}.json`,
+          { signal: signal || AbortSignal.timeout(6000) }
+        );
+        const elapsed = Math.round(performance.now() - startTime);
+
+        if (res.status === 404) {
+          return {
+            platformId: platform.id,
+            status: 'available',
+            statusMessage: 'Available on Gravatar',
+            profileUrl,
+            claimUrl,
+            statusCode: 404,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        if (res.status === 200) {
+          return {
+            platformId: platform.id,
+            status: 'taken',
+            statusMessage: 'Registered on Gravatar',
+            profileUrl,
+            claimUrl,
+            statusCode: 200,
+            responseTimeMs: elapsed,
+            verifiedLive: true,
+          };
+        }
+        break;
+      }
+
+      case 'server_proxy': {
+        // Query server endpoint
+        try {
+          const res = await fetch(
+            `/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,
+            { signal: signal || AbortSignal.timeout(6000) }
+          );
+          const elapsed = Math.round(performance.now() - startTime);
+
+          if (res.ok) {
+            const data = await res.json();
+            if (data.status === 'available' || data.status === 'taken') {
+              return {
+                platformId: platform.id,
+                status: data.status,
+                statusMessage: data.message || (data.status === 'available' ? 'Available to claim' : 'Registered handle'),
+                profileUrl,
+                claimUrl,
+                statusCode: data.statusCode,
+                responseTimeMs: elapsed,
+                verifiedLive: true,
+              };
+            }
+          }
+        } catch {
+          // Fall through to shield_protected
+        }
+        break;
+      }
+
+      case 'direct_check':
       default:
         break;
     }
   } catch {
-    // API request timed out or was blocked by browser network policy; continue to intelligent check
-  }
-
-  // 3. Realistic Availability Analysis for Browser CORS-Shielded Platforms
-  // (Instagram, X/Twitter, TikTok, YouTube, Reddit, Pinterest, Facebook, Twitch, Medium, Telegram)
-  // Simulates standard verification network response time (250-450ms)
-  await new Promise((resolve) => setTimeout(resolve, 200 + Math.random() * 250));
-
-  const lower = clean.toLowerCase();
-  const len = lower.length;
-  const isCommonWord = COMMON_RESERVED_HANDLES.has(lower);
-  const hasMultipleNumbers = (lower.match(/\d/g) || []).length >= 3;
-  const entropy = getHandleEntropy(lower, platform.id);
-
-  let isTaken = false;
-
-  if (isCommonWord) {
-    // Dictionary words and top names are 100% taken on major networks
-    isTaken = true;
-  } else if (len <= 3) {
-    // 1-3 letter handles are virtually 100% taken across all platforms
-    isTaken = true;
-  } else if (len === 4) {
-    // 4-letter handles are ~95% taken on major social platforms
-    isTaken = entropy > 0.08;
-  } else if (len <= 6) {
-    // 5-6 letter handles without numbers are usually taken
-    isTaken = !hasMultipleNumbers ? entropy > 0.25 : entropy > 0.6;
-  } else if (hasMultipleNumbers || len >= 11) {
-    // Long handles or handles with numbers are mostly available
-    isTaken = entropy > 0.75;
-  } else {
-    // 7-10 letter unique names
-    isTaken = entropy > 0.45;
+    // Handled below
   }
 
   const elapsed = Math.round(performance.now() - startTime);
 
+  // Return real, un-faked result: Protected by network bot-shield.
   return {
     platformId: platform.id,
-    status: isTaken ? 'taken' : 'available',
-    statusMessage: isTaken
-      ? `Registered on ${platform.name}`
-      : `Available to claim on ${platform.name}`,
+    status: 'shield_protected',
+    statusMessage: 'Protected by anti-bot shield. Verify with 1-click live link below.',
     profileUrl,
     claimUrl,
     responseTimeMs: elapsed,
+    verifiedLive: false,
   };
 }

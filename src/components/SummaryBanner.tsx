@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Sparkles, Share2, CheckCircle2, XCircle } from 'lucide-react';
+import { Copy, Check, Sparkles, Share2, CheckCircle2, XCircle, ShieldAlert } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface SummaryBannerProps {
@@ -8,6 +8,7 @@ interface SummaryBannerProps {
     total: number;
     available: number;
     taken: number;
+    shieldProtected: number;
     invalid: number;
   };
   onExportReport: () => void;
@@ -65,26 +66,35 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
               </button>
             </div>
             <p className="text-xs text-wise-mute font-medium mt-0.5">
-              Audited across all {counts.total} global networks
+              Audited across {counts.total} global networks with verified APIs
             </p>
           </div>
         </div>
 
         {/* Center: Wise Status Badges */}
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
           {/* Positive Badge */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-sm font-semibold border border-wise-primary-neutral/40">
-            <CheckCircle2 size={16} className="text-wise-positive-deep" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-sm font-semibold border border-wise-primary-neutral/40">
+            <CheckCircle2 size={15} className="text-wise-positive" />
             <span className="font-black text-base">{counts.available}</span>
-            <span>Available to claim</span>
+            <span>Available</span>
           </div>
 
-          {/* Taken / Negative Badge */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-sm font-semibold border border-wise-ink/10">
-            <XCircle size={16} className="text-wise-mute" />
+          {/* Registered Badge */}
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-sm font-semibold border border-wise-ink/10">
+            <XCircle size={15} className="text-wise-mute" />
             <span className="font-black text-base text-wise-ink">{counts.taken}</span>
-            <span>Already registered</span>
+            <span>Registered</span>
           </div>
+
+          {/* Direct Check / Bot Shield */}
+          {counts.shieldProtected > 0 && (
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-amber-50 text-amber-800 text-sm font-semibold border border-amber-200">
+              <ShieldAlert size={15} className="text-amber-600" />
+              <span className="font-black text-base">{counts.shieldProtected}</span>
+              <span>Direct Check</span>
+            </div>
+          )}
         </div>
 
         {/* Right: Actions */}
