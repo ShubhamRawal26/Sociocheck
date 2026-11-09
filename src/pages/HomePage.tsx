@@ -4,6 +4,8 @@ import { FilterBar } from '../components/FilterBar';
 import { PlatformCard } from '../components/PlatformCard';
 import { SummaryBanner } from '../components/SummaryBanner';
 import { UsernameSuggestions } from '../components/UsernameSuggestions';
+import { NetworkGuideSection } from '../components/NetworkGuideSection';
+import { FAQSection } from '../components/FAQSection';
 import { PLATFORMS } from '../constants/platforms';
 import type { PlatformCheckResult, AvailabilityStatus, PlatformCategory } from '../types/platform';
 import { checkPlatformAvailability } from '../services/checker';
@@ -378,6 +380,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
             </div>
           </div>
         )}
+
+        {/* SEO Guidelines & Network Standards Section */}
+        <NetworkGuideSection />
+
+        {/* Search Optimized FAQ Section with Schema.org Microdata */}
+        <FAQSection />
       </main>
     </>
   );

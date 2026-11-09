@@ -1,0 +1,7 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Canonical Sitemap
+Sitemap: https://socialhandlecheck.com/sitemap.xml
+

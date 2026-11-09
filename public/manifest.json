@@ -1,0 +1,17 @@
+{
+  "short_name": "SocialHandleCheck",
+  "name": "SocialHandleCheck — Universal Social Username Availability",
+  "description": "Instant live verified username and handle availability across 22+ global networks.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#e8ebe6",
+  "theme_color": "#9fe870",
+  "display": "standalone"
+}
+
