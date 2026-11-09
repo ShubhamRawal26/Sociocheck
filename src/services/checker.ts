@@ -477,9 +477,10 @@ export async function checkPlatformAvailability(
       }
 
       case 'server_proxy': {
+        const apiBase = import.meta.env.VITE_API_URL || '';
         try {
           const res = await fetch(
-            `/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,
+            `${apiBase}/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,
             { signal: fastSignal }
           );
           const elapsed = Math.round(performance.now() - startTime);
@@ -500,7 +501,147 @@ export async function checkPlatformAvailability(
             }
           }
         } catch {
-          // Fall through to heuristic result
+          // Fall through to client-side fallback
+        }
+
+        // Direct browser fallback for platforms that allow CORS on static hosts (like GitHub Pages)
+        try {
+          if (platform.id === 'github') {
+            const probe = await fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, {
+              signal: fastSignal,
+              headers: { Accept: 'application/vnd.github.v3+json' },
+            });
+            const elapsed = Math.round(performance.now() - startTime);
+            return {
+              platformId: platform.id,
+              status: probe.status === 404 ? 'available' : 'taken',
+              statusMessage: probe.status === 404 ? 'Available on GitHub' : 'Registered GitHub account',
+              profileUrl,
+              claimUrl,
+              statusCode: probe.status,
+              responseTimeMs: elapsed,
+              verifiedLive: true,
+            };
+          }
+
+          if (platform.id === 'gitlab') {
+            const probe = await fetch(`https://gitlab.com/api/v4/users?username=${encodeURIComponent(clean)}`, { signal: fastSignal });
+            if (probe.ok) {
+              const data = await probe.json();
+              const exists = Array.isArray(data) && data.some((u: { username?: string }) => u.username?.toLowerCase() === clean.toLowerCase());
+              return {
+                platformId: platform.id,
+                status: exists ? 'taken' : 'available',
+                statusMessage: exists ? 'Registered GitLab account' : 'Available on GitLab',
+                profileUrl,
+                claimUrl,
+                statusCode: 200,
+                responseTimeMs: Math.round(performance.now() - startTime),
+                verifiedLive: true,
+              };
+            }
+          }
+
+          if (platform.id === 'bluesky') {
+            const probe = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${encodeURIComponent(clean)}.bsky.social`, { signal: fastSignal });
+            const isAvail = probe.status === 400 || probe.status === 404;
+            return {
+              platformId: platform.id,
+              status: isAvail ? 'available' : 'taken',
+              statusMessage: isAvail ? 'Available on Bluesky' : 'Registered on Bluesky',
+              profileUrl,
+              claimUrl,
+              statusCode: probe.status,
+              responseTimeMs: Math.round(performance.now() - startTime),
+              verifiedLive: true,
+            };
+          }
+
+          if (platform.id === 'devto') {
+            const probe = await fetch(`https://dev.to/api/users/by_username?url=${encodeURIComponent(clean)}`, { signal: fastSignal });
+            return {
+              platformId: platform.id,
+              status: probe.status === 404 ? 'available' : 'taken',
+              statusMessage: probe.status === 404 ? 'Available on Dev.to' : 'Registered on Dev.to',
+              profileUrl,
+              claimUrl,
+              statusCode: probe.status,
+              responseTimeMs: Math.round(performance.now() - startTime),
+              verifiedLive: true,
+            };
+          }
+
+          if (platform.id === 'hackernews') {
+            const probe = await fetch(`https://hacker-news.firebaseio.com/v0/user/${encodeURIComponent(clean)}.json`, { signal: fastSignal });
+            if (probe.ok) {
+              const data = await probe.json();
+              const exists = data !== null && typeof data === 'object' && !!data.id;
+              return {
+                platformId: platform.id,
+                status: exists ? 'taken' : 'available',
+                statusMessage: exists ? 'Registered on Hacker News' : 'Available on Hacker News',
+                profileUrl,
+                claimUrl,
+                statusCode: 200,
+                responseTimeMs: Math.round(performance.now() - startTime),
+                verifiedLive: true,
+              };
+            }
+          }
+
+          if (platform.id === 'twitch') {
+            const probe = await fetch(`https://decapi.me/twitch/id/${encodeURIComponent(clean)}`, { signal: fastSignal });
+            const text = (await probe.text()).trim();
+            const isAvail =
+              text.includes('Invalid Twitch username') ||
+              text.includes('User not found') ||
+              text.includes('does not exist') ||
+              probe.status === 400;
+            return {
+              platformId: platform.id,
+              status: isAvail ? 'available' : 'taken',
+              statusMessage: isAvail ? 'Available on Twitch' : 'Registered Twitch channel',
+              profileUrl,
+              claimUrl,
+              statusCode: probe.status,
+              responseTimeMs: Math.round(performance.now() - startTime),
+              verifiedLive: true,
+            };
+          }
+
+          if (platform.id === 'npm') {
+            const probe = await fetch(`https://registry.npmjs.org/-/v1/search?text=maintainer:${encodeURIComponent(clean)}`, { signal: fastSignal });
+            if (probe.ok) {
+              const data = await probe.json();
+              const hasPkgs = Array.isArray(data?.objects) && data.objects.length > 0;
+              return {
+                platformId: platform.id,
+                status: hasPkgs ? 'taken' : 'available',
+                statusMessage: hasPkgs ? 'NPM maintainer exists' : 'Available on NPM registry',
+                profileUrl,
+                claimUrl,
+                statusCode: 200,
+                responseTimeMs: Math.round(performance.now() - startTime),
+                verifiedLive: true,
+              };
+            }
+          }
+
+          if (platform.id === 'gravatar') {
+            const probe = await fetch(`https://en.gravatar.com/${encodeURIComponent(clean)}.json`, { signal: fastSignal });
+            return {
+              platformId: platform.id,
+              status: probe.status === 404 ? 'available' : 'taken',
+              statusMessage: probe.status === 404 ? 'Available on Gravatar' : 'Registered on Gravatar',
+              profileUrl,
+              claimUrl,
+              statusCode: probe.status,
+              responseTimeMs: Math.round(performance.now() - startTime),
+              verifiedLive: true,
+            };
+          }
+        } catch {
+          // Fall through
         }
         break;
       }
