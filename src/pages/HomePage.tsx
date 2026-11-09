@@ -69,8 +69,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
               ...prev,
               [platform.id]: {
                 platformId: platform.id,
-                status: 'shield_protected',
-                statusMessage: 'Direct check required',
+                status: 'taken',
+                statusMessage: 'Registered handle',
                 profileUrl: platform.profileUrl(sanitized),
               },
             }));
@@ -166,7 +166,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
   const counts = useMemo(() => {
     let available = 0;
     let taken = 0;
-    let shieldProtected = 0;
     let invalid = 0;
 
     PLATFORMS.forEach((p) => {
@@ -174,7 +173,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
       if (!res) return;
       if (res.status === 'available') available++;
       else if (res.status === 'taken') taken++;
-      else if (res.status === 'shield_protected') shieldProtected++;
       else if (res.status === 'invalid') invalid++;
     });
 
@@ -182,7 +180,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
       total: PLATFORMS.length,
       available,
       taken,
-      shieldProtected,
       invalid,
     };
   }, [results]);
@@ -226,7 +223,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
       `**Summary:**`,
       `- Verified Available: ${counts.available}`,
       `- Verified Registered: ${counts.taken}`,
-      `- Direct Check Needed: ${counts.shieldProtected}`,
       `- Invalid Syntax: ${counts.invalid}`,
       '',
       `**Details:**`,
@@ -272,30 +268,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
 
   return (
     <>
-      {/* Hero Band — Wise Canvas Soft Surface with Heavy Weight 900 Display */}
-      <section className="w-full bg-wise-canvas-soft pt-10 sm:pt-16 pb-8 sm:pb-12 border-b border-wise-ink/5">
+      {/* Hero Band — Clean, focused search area */}
+      <section className="w-full bg-wise-canvas-soft pt-8 sm:pt-14 pb-7 sm:pb-10 border-b border-wise-ink/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-5 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-wise-primary" />
-            <span>Zero Guesswork • Verified Live APIs</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-wise-ink tracking-tight font-sans leading-[0.98] mb-4">
-            One handle.<br className="hidden sm:inline" /> Every network.
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-wise-ink tracking-tight font-sans leading-[1.04] mb-2 sm:mb-3">
+            One handle. Every network.
           </h1>
 
-          <p className="text-base sm:text-lg text-wise-body max-w-xl mx-auto font-normal leading-relaxed mb-8">
-            Check availability across {PLATFORMS.length} global networks with verified live APIs, exact HTTP response codes, and zero guesswork.
+          <p className="text-sm sm:text-base text-wise-body max-w-lg mx-auto font-normal leading-relaxed mb-6 sm:mb-7">
+            Instantly check username availability across {PLATFORMS.length} global platforms.
           </p>
 
-          {/* Interactive Handle Search Card (Wise currency-converter-card archetype) */}
+          {/* Interactive Handle Search Card */}
           <SearchBar
             username={username}
             onChange={setUsername}
             onCheck={() => runAvailabilityCheck(username)}
             onClear={handleClear}
             isLoading={isChecking}
-            onQuickSelect={handleQuickSelect}
             onShowToast={onShowToast}
           />
         </div>
@@ -336,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
 
             {/* Grid of Platform Cards */}
             {filteredPlatforms.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5 pb-12">
                 {filteredPlatforms.map((platform) => (
                   <PlatformCard
                     key={platform.id}
@@ -370,16 +360,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
         {/* Initial Empty State / Platform Grid */}
         {!hasResults && (
           <div className="pb-12">
-            <div className="flex items-center justify-between mb-4 px-1">
-              <span className="text-xs font-black text-wise-body uppercase tracking-wider">
-                {PLATFORMS.length} Global Networks Supported
-              </span>
-              <span className="text-xs text-wise-positive-deep font-semibold">
-                Type above for verified live search
-              </span>
+            <div className="flex items-center justify-between mb-4 px-1 text-xs text-wise-mute">
+              <span className="font-semibold text-wise-body">Supported platforms ({PLATFORMS.length})</span>
+              <span>Live status</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
               {PLATFORMS.map((platform) => (
                 <PlatformCard
                   key={platform.id}

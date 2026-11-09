@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Scale, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const TermsPage: React.FC = () => {
@@ -22,10 +22,6 @@ export const TermsPage: React.FC = () => {
 
         {/* Header Section */}
         <div className="mb-10 pb-8 border-b border-wise-ink/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-wise-body text-xs font-bold mb-4 shadow-xs">
-            <Scale size={13} />
-            <span>Legal Agreement • SocioCheck Terms of Service</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-wise-ink tracking-tight font-sans mb-3">
             Terms & Conditions
           </h1>
@@ -120,9 +116,12 @@ export const TermsPage: React.FC = () => {
             <p>
               These Terms shall be governed by and construed in accordance with standard commercial regulations. We reserve the right to revise these Terms at any time without prior individual notice.
             </p>
-            <div className="p-4 bg-wise-canvas rounded-wise-lg border border-wise-ink/10 text-xs font-mono">
-              <p>Legal Inquiries: <a href="mailto:legal@sociocheck.com" className="text-wise-ink font-bold underline">legal@sociocheck.com</a></p>
-            </div>
+            <p className="text-sm text-wise-body">
+              For any legal questions regarding these Terms, please reach out via our{' '}
+              <Link to="/contact" className="text-wise-ink font-bold underline">
+                Contact Page
+              </Link>.
+            </p>
           </section>
         </div>
       </motion.div>

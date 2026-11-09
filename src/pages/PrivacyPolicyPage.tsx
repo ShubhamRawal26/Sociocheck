@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, EyeOff, ArrowLeft } from 'lucide-react';
+import { EyeOff, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const PrivacyPolicyPage: React.FC = () => {
@@ -22,10 +22,6 @@ export const PrivacyPolicyPage: React.FC = () => {
 
         {/* Header Section */}
         <div className="mb-10 pb-8 border-b border-wise-ink/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-bold mb-4">
-            <Shield size={13} />
-            <span>Privacy First • Zero-Log Guarantee</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-wise-ink tracking-tight font-sans mb-3">
             Privacy Policy
           </h1>
@@ -132,15 +128,14 @@ export const PrivacyPolicyPage: React.FC = () => {
           {/* Section 6 */}
           <section className="space-y-3 pb-8">
             <h2 className="text-xl font-black text-wise-ink tracking-tight font-sans">
-              6. Contact & Data Protection Officer
+              6. Contact & Inquiries
             </h2>
             <p>
-              If you have inquiries or questions regarding our zero-log architecture or privacy practices, reach out to our team:
+              If you have inquiries or questions regarding our privacy practices, reach out to our team via our{' '}
+              <Link to="/contact" className="text-wise-ink font-bold underline">
+                Contact Page
+              </Link>.
             </p>
-            <div className="p-4 bg-wise-canvas rounded-wise-lg border border-wise-ink/10 text-xs font-mono">
-              <p>Email: <a href="mailto:privacy@sociocheck.com" className="text-wise-ink font-bold underline">privacy@sociocheck.com</a></p>
-              <p className="mt-1">Security & Compliance: SocioCheck Technologies Inc.</p>
-            </div>
           </section>
         </div>
       </motion.div>

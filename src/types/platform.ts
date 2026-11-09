@@ -3,7 +3,6 @@ export type AvailabilityStatus =
   | 'checking'
   | 'available'
   | 'taken'
-  | 'shield_protected'
   | 'invalid';
 
 export type PlatformCategory = 'all' | 'social' | 'developer' | 'content';
@@ -28,8 +27,7 @@ export type ApiCheckType =
   | 'dockerhub'
   | 'gravatar'
   | 'npm'
-  | 'server_proxy'
-  | 'direct_check';
+  | 'server_proxy';
 
 export interface PlatformConfig {
   id: string;

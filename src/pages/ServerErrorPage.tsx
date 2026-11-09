@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, RefreshCw, Home, ShieldCheck, Mail } from 'lucide-react';
+import { RefreshCw, Home, ShieldCheck, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface ServerErrorPageProps {
@@ -29,12 +29,6 @@ export const ServerErrorPage: React.FC<ServerErrorPageProps> = ({ error, resetEr
         transition={{ duration: 0.25 }}
         className="max-w-xl w-full flex flex-col items-center"
       >
-        {/* Error Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-negative-bg/20 border border-wise-negative/30 text-xs font-semibold text-wise-negative mb-6 shadow-xs">
-          <AlertTriangle size={14} className="text-wise-negative" />
-          <span>Error 500 • System Failure</span>
-        </div>
-
         {/* Big Bold Headline in Wise Display Typography */}
         <h1 className="text-6xl sm:text-8xl font-black text-wise-ink tracking-tight font-sans leading-none mb-4">
           500

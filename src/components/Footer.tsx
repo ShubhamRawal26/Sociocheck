@@ -17,18 +17,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               <div className="w-9 h-9 rounded-wise-md bg-white dark:bg-[#1a1b20] border border-transparent dark:border-white/10 flex items-center justify-center text-[#0e0f0c] dark:text-[#9fe870] font-black text-lg">
                 @
               </div>
-              <span className="font-black text-white text-xl tracking-tight">SocioCheck</span>
+              <span className="font-black text-white text-xl tracking-tight">SocialHandleCheck</span>
             </div>
 
             <p className="text-xs text-[#a0a29d] dark:text-zinc-400 max-w-sm leading-relaxed font-normal">
               The universal social username availability verification engine. Zero guesswork, live verified status codes, and zero search data retention.
             </p>
-
-            {/* Live Operational Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-wise-pill bg-white/5 border border-white/10 text-xs font-semibold text-white">
-              <span className="w-2 h-2 rounded-full bg-[#9fe870] animate-pulse" />
-              <span>All 15 Networks Operational</span>
-            </div>
           </div>
 
           {/* Col 1: Product */}
@@ -126,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
             <strong>Disclaimer:</strong> SocioCheck is an independent availability check utility. YouTube, Facebook, Instagram, LinkedIn, X, Reddit, and all other referenced brands are registered trademarks of their respective owners. SocioCheck is not affiliated with or endorsed by these platforms.
           </p>
           <div className="shrink-0 font-mono text-xs text-[#a0a29d]">
-            © {new Date().getFullYear()} SocioCheck Inc.
+            © {new Date().getFullYear()} SocialHandleCheck
           </div>
         </div>
       </div>

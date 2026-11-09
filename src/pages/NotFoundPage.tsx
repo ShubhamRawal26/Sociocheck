@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Compass, AlertCircle, Home, HelpCircle } from 'lucide-react';
+import { Search, Compass, Home, HelpCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const NotFoundPage: React.FC = () => {
@@ -24,12 +24,6 @@ export const NotFoundPage: React.FC = () => {
         transition={{ duration: 0.25 }}
         className="max-w-xl w-full flex flex-col items-center"
       >
-        {/* Error Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-6 shadow-xs">
-          <AlertCircle size={14} className="text-wise-warning-deep" />
-          <span>Error 404 • Page Not Found</span>
-        </div>
-
         {/* Big Bold Headline in Wise Display Typography */}
         <h1 className="text-6xl sm:text-8xl font-black text-wise-ink tracking-tight font-sans leading-none mb-4">
           404

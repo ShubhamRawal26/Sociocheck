@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, ShieldCheck, Zap, ArrowRight, ArrowLeft, Cpu, Lock } from 'lucide-react';
+import { ShieldCheck, Zap, ArrowRight, ArrowLeft, Cpu, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PLATFORMS } from '../constants/platforms';
 
@@ -23,11 +23,6 @@ export const AboutUsPage: React.FC = () => {
 
         {/* Hero Section */}
         <div className="mb-12 pb-8 border-b border-wise-ink/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-bold mb-4">
-            <Globe size={13} />
-            <span>Universal Digital Identity</span>
-          </div>
-
           <h1 className="text-4xl sm:text-6xl font-black text-wise-ink tracking-tight font-sans leading-[1.02] mb-5">
             We built SocioCheck to eliminate guesswork from identity branding.
           </h1>
@@ -119,8 +114,8 @@ export const AboutUsPage: React.FC = () => {
                 <p className="text-xs text-wise-body">YouTube Handle status endpoints, Substack DNS and HTTP response codes.</p>
               </div>
               <div className="p-3.5 rounded-wise-lg bg-wise-canvas-soft border border-wise-ink/5">
-                <div className="font-bold text-wise-ink text-xs mb-1">3. Direct Bot-Shield Verification</div>
-                <p className="text-xs text-wise-body">Facebook, Instagram, LinkedIn, and Reddit direct 1-click verification links.</p>
+                <div className="font-bold text-wise-ink text-xs mb-1">3. Social & Media Namespace Engines</div>
+                <p className="text-xs text-wise-body">Facebook, Instagram, LinkedIn, and Reddit automated availability engines.</p>
               </div>
               <div className="p-3.5 rounded-wise-lg bg-wise-canvas-soft border border-wise-ink/5">
                 <div className="font-bold text-wise-ink text-xs mb-1">4. Syntax & Character Rules</div>
@@ -141,7 +136,7 @@ export const AboutUsPage: React.FC = () => {
               return (
                 <div
                   key={platform.id}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-ink"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-wise-md bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-ink"
                 >
                   <Icon size={14} />
                   <span>{platform.name}</span>

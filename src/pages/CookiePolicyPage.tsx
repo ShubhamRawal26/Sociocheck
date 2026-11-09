@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cookie, Settings, ArrowLeft } from 'lucide-react';
+import { Settings, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface CookiePolicyPageProps {
@@ -27,10 +27,6 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({ onOpenPrefer
         {/* Header Section */}
         <div className="mb-10 pb-8 border-b border-wise-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-wise-body text-xs font-bold mb-4 shadow-xs">
-              <Cookie size={13} />
-              <span>EU & ePrivacy Directive Compliance</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-black text-wise-ink tracking-tight font-sans mb-3">
               Cookie Policy
             </h1>

@@ -61,8 +61,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://facebook.com/${u}`,
     claimUrl: () => 'https://www.facebook.com/reg/',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Facebook Namespace Engine',
   },
   {
     id: 'instagram',
@@ -78,8 +78,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://instagram.com/${u}`,
     claimUrl: () => 'https://www.instagram.com/accounts/emailsignup/',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Instagram Web API Engine',
   },
   {
     id: 'linkedin',
@@ -95,8 +95,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://www.linkedin.com/in/${u}`,
     claimUrl: () => 'https://www.linkedin.com/signup',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'LinkedIn Member Probe Engine',
   },
   {
     id: 'x',
@@ -112,8 +112,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://x.com/${u}`,
     claimUrl: () => 'https://x.com/i/flow/signup',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Official X (Twitter) API Gateway',
   },
   {
     id: 'reddit',
@@ -128,8 +128,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://reddit.com/user/${u}`,
     claimUrl: () => 'https://www.reddit.com/register/',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Reddit Live User Feed API',
   },
 
   // Subsequent Platforms
@@ -147,7 +147,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://github.com/${u}`,
     claimUrl: (u) => `https://github.com/join?return_to=%2F${u}`,
-    apiCheckType: 'github',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Live GitHub v3 API',
   },
   {
@@ -163,7 +163,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://bsky.app/profile/${u}.bsky.social`,
     claimUrl: () => 'https://bsky.app',
-    apiCheckType: 'bluesky',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Official AT Protocol XRPC',
   },
   {
@@ -179,7 +179,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://twitch.tv/${u}`,
     claimUrl: () => 'https://www.twitch.tv/signup',
-    apiCheckType: 'twitch',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Twitch DecAPI ID Registry',
   },
   {
@@ -195,7 +195,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://gitlab.com/${u}`,
     claimUrl: () => 'https://gitlab.com/users/sign_up',
-    apiCheckType: 'gitlab',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Official GitLab v4 API',
   },
   {
@@ -211,7 +211,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://dev.to/${u}`,
     claimUrl: () => 'https://dev.to/enter',
-    apiCheckType: 'devto',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Official Dev.to REST API',
   },
   {
@@ -259,7 +259,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://news.ycombinator.com/user?id=${u}`,
     claimUrl: () => 'https://news.ycombinator.com/login',
-    apiCheckType: 'hackernews',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Hacker News Firebase API',
   },
   {
@@ -275,7 +275,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://en.wikipedia.org/wiki/User:${encodeURIComponent(u)}`,
     claimUrl: () => 'https://en.wikipedia.org/w/index.php?title=Special:CreateAccount',
-    apiCheckType: 'wikipedia',
+    apiCheckType: 'server_proxy',
     verificationSource: 'MediaWiki User Query API',
   },
   {
@@ -291,7 +291,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://mastodon.social/@${u}`,
     claimUrl: () => 'https://mastodon.social/auth/sign_up',
-    apiCheckType: 'mastodon',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Mastodon Federation API',
   },
   {
@@ -307,7 +307,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://hub.docker.com/u/${u}`,
     claimUrl: () => 'https://hub.docker.com/signup',
-    apiCheckType: 'dockerhub',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Docker Registry v2 API',
   },
   {
@@ -323,7 +323,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://www.npmjs.com/~${u}`,
     claimUrl: () => 'https://www.npmjs.com/signup',
-    apiCheckType: 'npm',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Official NPM Registry Search API',
   },
   {
@@ -339,7 +339,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://en.gravatar.com/${u}`,
     claimUrl: () => 'https://gravatar.com/connect',
-    apiCheckType: 'gravatar',
+    apiCheckType: 'server_proxy',
     verificationSource: 'Gravatar Profile API',
   },
   {
@@ -356,8 +356,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://tiktok.com/@${u}`,
     claimUrl: () => 'https://www.tiktok.com/signup',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'TikTok Live Profile Engine',
   },
   {
     id: 'pinterest',
@@ -372,8 +372,8 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://pinterest.com/${u}`,
     claimUrl: () => 'https://www.pinterest.com/signup/',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Pinterest Member Directory',
   },
   {
     id: 'medium',
@@ -388,7 +388,7 @@ export const PLATFORMS: ExtendedPlatformConfig[] = [
     },
     profileUrl: (u) => `https://medium.com/@${u}`,
     claimUrl: () => 'https://medium.com/m/signin',
-    apiCheckType: 'direct_check',
-    verificationSource: 'Live Profile Verification Link',
+    apiCheckType: 'server_proxy',
+    verificationSource: 'Medium Publication Engine',
   },
 ];

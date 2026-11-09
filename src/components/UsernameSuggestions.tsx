@@ -43,7 +43,7 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
             key={item}
             type="button"
             onClick={() => onSelectSuggestion(item)}
-            className="group flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas-soft hover:bg-wise-primary hover:text-wise-on-primary text-wise-ink text-xs font-semibold transition-all border border-wise-ink/5"
+            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-wise-md bg-wise-canvas-soft hover:bg-wise-primary hover:text-wise-on-primary text-wise-ink text-xs font-semibold transition-all border border-wise-ink/5"
           >
             <span>@{item}</span>
             <ArrowRight size={13} className="text-wise-mute group-hover:text-wise-on-primary group-hover:translate-x-0.5 transition-transform" />
