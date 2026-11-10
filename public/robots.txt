@@ -3,5 +3,4 @@ User-agent: *
 Allow: /
 
 # Canonical Sitemap
-Sitemap: https://socialhandlecheck.com/sitemap.xml
-
+Sitemap: https://sociocheck.vercel.app/sitemap.xml

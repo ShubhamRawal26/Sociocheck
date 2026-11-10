@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               <div className="w-9 h-9 rounded-wise-md bg-white dark:bg-[#1a1b20] border border-transparent dark:border-white/10 flex items-center justify-center text-[#0e0f0c] dark:text-[#9fe870] font-black text-lg">
                 @
               </div>
-              <span className="font-black text-white text-xl tracking-tight">SocialHandleCheck</span>
+              <span className="font-black text-white text-xl tracking-tight">SocioCheck</span>
             </div>
 
             <p className="text-xs text-[#a0a29d] dark:text-zinc-400 max-w-sm leading-relaxed font-normal">
@@ -116,10 +116,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
         {/* Legal Disclaimer & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#787a74] dark:text-zinc-500 leading-relaxed">
           <p className="max-w-2xl">
-            <strong>Disclaimer:</strong> SocialHandleCheck is an independent availability check utility. YouTube, Facebook, Instagram, LinkedIn, X, Reddit, and all other referenced brands are registered trademarks of their respective owners. SocialHandleCheck is not affiliated with or endorsed by these platforms.
+            <strong>Disclaimer:</strong> SocioCheck is an independent availability check utility. YouTube, Facebook, Instagram, LinkedIn, X, Reddit, and all other referenced brands are registered trademarks of their respective owners. SocioCheck is not affiliated with or endorsed by these platforms.
           </p>
           <div className="shrink-0 font-mono text-xs text-[#a0a29d]">
-            © {new Date().getFullYear()} SocialHandleCheck
+            © {new Date().getFullYear()} SocioCheck
           </div>
         </div>
       </div>

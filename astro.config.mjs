@@ -4,7 +4,7 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://socialhandlecheck.com',
+  site: 'https://sociocheck.vercel.app',
   base: process.env.BASE_PATH || '/',
   integrations: [
     react(),
@@ -19,3 +19,4 @@ export default defineConfig({
     },
   },
 });
+

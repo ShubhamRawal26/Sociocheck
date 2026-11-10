@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
 
           <div className="flex items-baseline gap-1.5 sm:gap-2">
             <span className="text-lg sm:text-xl font-black text-wise-ink tracking-tight font-sans">
-              socialhandlecheck
+              sociocheck
             </span>
             <span className="hidden sm:inline-block text-[11px] font-semibold text-wise-body uppercase tracking-wider">
               / global

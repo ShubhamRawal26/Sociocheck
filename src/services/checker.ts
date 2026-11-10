@@ -482,8 +482,13 @@ export async function checkPlatformAvailability(
           (window.location.hostname === 'localhost' ||
             window.location.hostname === '127.0.0.1' ||
             window.location.hostname === '::1');
+        const isCurrentDomain =
+          typeof window !== 'undefined' &&
+          (window.location.hostname === 'sociocheck.vercel.app' || isLocal);
         const apiBase =
-          import.meta.env.VITE_API_URL || (isLocal ? '' : 'https://sociocheck.vercel.app');
+          import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
+            ? import.meta.env.VITE_API_URL
+            : (isCurrentDomain ? '' : 'https://sociocheck.vercel.app');
         try {
           const res = await fetch(
             `${apiBase}/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,

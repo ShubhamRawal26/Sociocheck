@@ -9,12 +9,12 @@ interface Props {
 }
 
 const {
-  title = 'SocialHandleCheck — Universal Social Username Availability Checker',
+  title = 'SocioCheck — Universal Social Username Availability Checker',
   description = 'Check username and handle availability instantly across 22+ global networks: YouTube, Facebook, Instagram, LinkedIn, X (Twitter), Reddit, TikTok, GitHub, and more. 100% verified live checks.',
   ogImage = '/og-image.png',
 } = Astro.props;
 
-const siteUrl = 'https://socialhandlecheck.com';
+const siteUrl = 'https://sociocheck.vercel.app';
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
@@ -31,8 +31,8 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="social handle checker, username availability, check username, instagram handle checker, youtube handle, x twitter username, digital identity, brand handle check" />
-    <meta name="author" content="SocialHandleCheck" />
+    <meta name="keywords" content="sociocheck, social handle checker, username availability, check username, instagram handle checker, youtube handle, x twitter username, digital identity, brand handle check" />
+    <meta name="author" content="SocioCheck" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
     <!-- Open Graph / Facebook -->
@@ -41,7 +41,7 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:site_name" content="SocialHandleCheck" />
+    <meta property="og:site_name" content="SocioCheck" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Cards -->
@@ -83,9 +83,9 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
         "@graph": [
           {
             "@type": "WebApplication",
-            "@id": "https://socialhandlecheck.com/#app",
-            "name": "SocialHandleCheck",
-            "url": "https://socialhandlecheck.com/",
+            "@id": "https://sociocheck.vercel.app/#app",
+            "name": "SocioCheck",
+            "url": "https://sociocheck.vercel.app/",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "description": "Free universal social media username and handle availability checker across 22 global networks.",
@@ -103,14 +103,14 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
           },
           {
             "@type": "FAQPage",
-            "@id": "https://socialhandlecheck.com/#faq",
+            "@id": "https://sociocheck.vercel.app/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "How does SocialHandleCheck verify username availability?",
+                "name": "How does SocioCheck verify username availability?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "SocialHandleCheck directly queries live platform API endpoints and official namespace registries across 22 platforms to confirm whether a handle is registered or available to claim."
+                  "text": "SocioCheck directly queries live platform API endpoints and official namespace registries across 22 platforms to confirm whether a handle is registered or available to claim."
                 }
               },
               {
@@ -118,15 +118,15 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
                 "name": "Is it possible to check all social media handles simultaneously?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, SocialHandleCheck dispatches asynchronous probes concurrently to all 22 networks including YouTube, Instagram, Facebook, LinkedIn, X (Twitter), Reddit, and TikTok in under a second."
+                  "text": "Yes, SocioCheck dispatches asynchronous probes concurrently to all 22 networks including YouTube, Instagram, Facebook, LinkedIn, X (Twitter), Reddit, and TikTok in under a second."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Does SocialHandleCheck store or track my searched usernames?",
+                "name": "Does SocioCheck store or track my searched usernames?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. SocialHandleCheck operates under a strict zero-log policy. Searched handles are never saved to databases, logged on disk, or sold to third parties."
+                  "text": "No. SocioCheck operates under a strict zero-log policy. Searched handles are never saved to databases, logged on disk, or sold to third parties."
                 }
               },
               {
@@ -139,10 +139,10 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
               },
               {
                 "@type": "Question",
-                "name": "Is SocialHandleCheck free to use for personal and commercial branding?",
+                "name": "Is SocioCheck free to use for personal and commercial branding?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, SocialHandleCheck is completely free for individual creators, startups, and marketing agencies conducting digital identity audits."
+                  "text": "Yes, SocioCheck is completely free for individual creators, startups, and marketing agencies conducting digital identity audits."
                 }
               }
             ]
@@ -155,3 +155,4 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
     <slot />
   </body>
 </html>
+

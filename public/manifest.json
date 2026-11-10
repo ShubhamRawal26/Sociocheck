@@ -1,6 +1,6 @@
 {
-  "short_name": "SocialHandleCheck",
-  "name": "SocialHandleCheck — Universal Social Username Availability",
+  "short_name": "SocioCheck",
+  "name": "SocioCheck — Universal Social Username Availability",
   "description": "Instant live verified username and handle availability across 22+ global networks.",
   "icons": [
     {
@@ -14,4 +14,3 @@
   "theme_color": "#9fe870",
   "display": "standalone"
 }
-
