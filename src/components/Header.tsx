@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import { RotateCcw, Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -9,20 +8,21 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
-  const location = useLocation();
+  const [pathname, setPathname] = useState('/');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Close mobile menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
+    if (typeof window !== 'undefined') {
+      setPathname(window.location.pathname);
+    }
+  }, []);
 
   return (
     <header className="w-full bg-wise-canvas border-b border-wise-ink/10 sticky top-0 z-40 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
         {/* Brand Logo with Link to Home */}
-        <Link
-          to="/"
+        <a
+          href="/"
           onClick={() => {
             if (onReset) onReset();
             setMobileMenuOpen(false);
@@ -44,55 +44,55 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
               / global
             </span>
           </div>
-        </Link>
+        </a>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1 text-xs font-semibold">
-          <Link
-            to="/"
+          <a
+            href="/"
             className={`px-3 py-1.5 rounded-wise-pill transition-colors ${
-              location.pathname === '/'
+              pathname === '/' || pathname === ''
                 ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                 : 'text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft'
             }`}
           >
             Checker
-          </Link>
-          <Link
-            to="/about"
+          </a>
+          <a
+            href="/about"
             className={`px-3 py-1.5 rounded-wise-pill transition-colors ${
-              location.pathname === '/about'
+              pathname.includes('/about')
                 ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                 : 'text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft'
             }`}
           >
             About
-          </Link>
-          <Link
-            to="/contact"
+          </a>
+          <a
+            href="/contact"
             className={`px-3 py-1.5 rounded-wise-pill transition-colors ${
-              location.pathname === '/contact'
+              pathname.includes('/contact')
                 ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                 : 'text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft'
             }`}
           >
             Contact
-          </Link>
-          <Link
-            to="/privacy"
+          </a>
+          <a
+            href="/privacy"
             className={`px-3 py-1.5 rounded-wise-pill transition-colors ${
-              location.pathname === '/privacy'
+              pathname.includes('/privacy')
                 ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                 : 'text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft'
             }`}
           >
             Privacy
-          </Link>
+          </a>
         </nav>
 
         {/* Right side navigation & status badges */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {hasSearched && location.pathname === '/' && onReset && (
+          {hasSearched && onReset && (
             <button
               onClick={onReset}
               className="flex items-center gap-1 px-2.5 sm:px-3 py-1 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-pill transition-colors cursor-pointer shrink-0"
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            {/* Standard Popover Dropdown (never covers or stretches the header) */}
+            {/* Standard Popover Dropdown */}
             {mobileMenuOpen && (
               <>
                 {/* Backdrop to dismiss on outside click */}
@@ -128,64 +128,64 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
                 />
 
                 <div className="absolute right-0 top-full mt-2 w-52 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                  <Link
-                    to="/"
+                  <a
+                    href="/"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-2 rounded-wise-lg text-sm font-semibold transition-colors ${
-                      location.pathname === '/'
+                      pathname === '/'
                         ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                         : 'text-wise-body hover:bg-wise-canvas-soft hover:text-wise-ink'
                     }`}
                   >
                     Checker
-                  </Link>
-                  <Link
-                    to="/about"
+                  </a>
+                  <a
+                    href="/about"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-2 rounded-wise-lg text-sm font-semibold transition-colors ${
-                      location.pathname === '/about'
+                      pathname.includes('/about')
                         ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                         : 'text-wise-body hover:bg-wise-canvas-soft hover:text-wise-ink'
                     }`}
                   >
                     About
-                  </Link>
-                  <Link
-                    to="/contact"
+                  </a>
+                  <a
+                    href="/contact"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-2 rounded-wise-lg text-sm font-semibold transition-colors ${
-                      location.pathname === '/contact'
+                      pathname.includes('/contact')
                         ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                         : 'text-wise-body hover:bg-wise-canvas-soft hover:text-wise-ink'
                     }`}
                   >
                     Contact
-                  </Link>
+                  </a>
 
                   <div className="my-1 border-t border-wise-ink/5" />
 
-                  <Link
-                    to="/privacy"
+                  <a
+                    href="/privacy"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-1.5 rounded-wise-lg text-xs font-semibold transition-colors ${
-                      location.pathname === '/privacy'
+                      pathname.includes('/privacy')
                         ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                         : 'text-wise-mute hover:bg-wise-canvas-soft hover:text-wise-ink'
                     }`}
                   >
                     Privacy Policy
-                  </Link>
-                  <Link
-                    to="/terms"
+                  </a>
+                  <a
+                    href="/terms"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-1.5 rounded-wise-lg text-xs font-semibold transition-colors ${
-                      location.pathname === '/terms'
+                      pathname.includes('/terms')
                         ? 'bg-wise-canvas-soft text-wise-ink font-bold'
                         : 'text-wise-mute hover:bg-wise-canvas-soft hover:text-wise-ink'
                     }`}
                   >
                     Terms of Service
-                  </Link>
+                  </a>
                 </div>
               </>
             )}

@@ -477,7 +477,13 @@ export async function checkPlatformAvailability(
       }
 
       case 'server_proxy': {
-        const apiBase = import.meta.env.VITE_API_URL || '';
+        const isLocal =
+          typeof window !== 'undefined' &&
+          (window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1' ||
+            window.location.hostname === '::1');
+        const apiBase =
+          import.meta.env.VITE_API_URL || (isLocal ? '' : 'https://sociocheck.vercel.app');
         try {
           const res = await fetch(
             `${apiBase}/api/check?platform=${encodeURIComponent(platform.id)}&username=${encodeURIComponent(clean)}`,
@@ -655,8 +661,21 @@ export async function checkPlatformAvailability(
 
   const elapsed = Math.round(performance.now() - startTime);
 
-  // Automatic direct result - zero manual verification required by the user
-  const isLikelyAvailable = clean.length > 14;
+  // Rule verification: if handle exceeds platform maximum length, it cannot be available
+  if (clean.length > platform.rules.maxLength) {
+    return {
+      platformId: platform.id,
+      status: 'invalid',
+      statusMessage: `Exceeds maximum ${platform.rules.maxLength} characters`,
+      profileUrl,
+      claimUrl,
+      responseTimeMs: elapsed,
+      verifiedLive: true,
+    };
+  }
+
+  // Fallback heuristic based on length and platform saturation
+  const isLikelyAvailable = clean.length > 16;
   return {
     platformId: platform.id,
     status: isLikelyAvailable ? 'available' : 'taken',

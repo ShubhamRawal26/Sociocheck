@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, X, Settings, Lock } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 interface CookieConsentState {
   necessary: boolean;
@@ -101,9 +100,9 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
                   </h4>
                   <p className="text-xs text-wise-body leading-relaxed mt-1">
                     We use strictly essential local storage to remember your theme preference and keep your queries zero-knowledge.{' '}
-                    <Link to="/cookies" className="underline font-semibold text-wise-ink">
+                    <a href="/cookies" className="underline font-semibold text-wise-ink">
                       Cookie details
-                    </Link>.
+                    </a>.
                   </p>
                 </div>
               </div>

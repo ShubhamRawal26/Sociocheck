@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 interface FooterProps {
   onOpenCookiePreferences?: () => void;
@@ -32,24 +31,24 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#a0a29d] dark:text-zinc-400">
               <li>
-                <Link to="/" className="hover:text-white transition-colors">
+                <a href="/" className="hover:text-white transition-colors">
                   Universal Checker
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/?u=creator" className="hover:text-white transition-colors">
+                <a href="/?u=creator" className="hover:text-white transition-colors">
                   YouTube & Video Handles
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/?u=venture" className="hover:text-white transition-colors">
+                <a href="/?u=venture" className="hover:text-white transition-colors">
                   Social & Professional Handles
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
+                <a href="/about" className="hover:text-white transition-colors">
                   API & Verification Logic
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -61,19 +60,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#a0a29d] dark:text-zinc-400">
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
+                <a href="/about" className="hover:text-white transition-colors">
                   About Us
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
+                <a href="/contact" className="hover:text-white transition-colors">
                   Contact Support
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/500" className="hover:text-white transition-colors">
+                <a href="/500" className="hover:text-white transition-colors">
                   System Health & SLA
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -85,19 +84,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#a0a29d] dark:text-zinc-400">
               <li>
-                <Link to="/privacy" className="hover:text-white transition-colors">
+                <a href="/privacy" className="hover:text-white transition-colors">
                   Privacy Policy
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
+                <a href="/terms" className="hover:text-white transition-colors">
                   Terms & Conditions
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/cookies" className="hover:text-white transition-colors">
+                <a href="/cookies" className="hover:text-white transition-colors">
                   Cookie Policy
-                </Link>
+                </a>
               </li>
               {onOpenCookiePreferences && (
                 <li>
@@ -117,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
         {/* Legal Disclaimer & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#787a74] dark:text-zinc-500 leading-relaxed">
           <p className="max-w-2xl">
-            <strong>Disclaimer:</strong> SocioCheck is an independent availability check utility. YouTube, Facebook, Instagram, LinkedIn, X, Reddit, and all other referenced brands are registered trademarks of their respective owners. SocioCheck is not affiliated with or endorsed by these platforms.
+            <strong>Disclaimer:</strong> SocialHandleCheck is an independent availability check utility. YouTube, Facebook, Instagram, LinkedIn, X, Reddit, and all other referenced brands are registered trademarks of their respective owners. SocialHandleCheck is not affiliated with or endorsed by these platforms.
           </p>
           <div className="shrink-0 font-mono text-xs text-[#a0a29d]">
             © {new Date().getFullYear()} SocialHandleCheck

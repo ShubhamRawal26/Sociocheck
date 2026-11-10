@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { ServerErrorPage } from '../pages/ServerErrorPage';
+import { ServerErrorPage } from '../views/ServerErrorPage';
 
 interface Props {
   children: ReactNode;

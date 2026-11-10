@@ -7,14 +7,14 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastContainer } from './components/Toast';
 import type { ToastMessage } from './components/Toast';
 
-import { HomePage } from './pages/HomePage';
-import { AboutUsPage } from './pages/AboutUsPage';
-import { ContactUsPage } from './pages/ContactUsPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { TermsPage } from './pages/TermsPage';
-import { CookiePolicyPage } from './pages/CookiePolicyPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ServerErrorPage } from './pages/ServerErrorPage';
+import { HomePage } from './views/HomePage';
+import { AboutUsPage } from './views/AboutUsPage';
+import { ContactUsPage } from './views/ContactUsPage';
+import { PrivacyPolicyPage } from './views/PrivacyPolicyPage';
+import { TermsPage } from './views/TermsPage';
+import { CookiePolicyPage } from './views/CookiePolicyPage';
+import { NotFoundPage } from './views/NotFoundPage';
+import { ServerErrorPage } from './views/ServerErrorPage';
 
 // Scroll to top automatically on route changes
 function ScrollToTop() {
