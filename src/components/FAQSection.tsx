@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface FAQItem {
   question: string;
@@ -58,7 +59,13 @@ export const FAQSection: React.FC = () => {
 
   return (
     <section className="w-full max-w-4xl mx-auto py-12 sm:py-16 px-4">
-      <div className="text-center mb-8 sm:mb-10">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.4 }}
+        className="text-center mb-8 sm:mb-10"
+      >
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-3 shadow-xs">
           <HelpCircle size={13} className="text-wise-positive" />
           <span>Frequently Asked Questions</span>
@@ -69,15 +76,21 @@ export const FAQSection: React.FC = () => {
         <p className="text-xs sm:text-sm text-wise-body max-w-lg mx-auto mt-2 font-normal leading-relaxed">
           Clear answers regarding handle verification, network character limits, and digital identity security.
         </p>
-      </div>
+      </motion.div>
 
       <div className="space-y-3">
         {FAQS.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div
+            <motion.div
               key={idx}
-              className="bg-wise-canvas rounded-wise-xl border border-wise-ink/10 overflow-hidden shadow-xs transition-colors"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.04, duration: 0.3 }}
+              className={`bg-wise-canvas rounded-wise-xl border transition-colors shadow-xs overflow-hidden ${
+                isOpen ? 'border-wise-ink/20 shadow-sm' : 'border-wise-ink/10 hover:border-wise-ink/15'
+              }`}
             >
               <button
                 type="button"
@@ -86,20 +99,32 @@ export const FAQSection: React.FC = () => {
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
-                <ChevronDown
-                  size={18}
-                  className={`text-wise-mute shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-wise-ink' : ''
-                  }`}
-                />
+                <motion.div
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.25, ease: 'easeInOut' }}
+                  className="shrink-0 text-wise-mute"
+                >
+                  <ChevronDown size={18} />
+                </motion.div>
               </button>
 
-              {isOpen && (
-                <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-wise-body leading-relaxed border-t border-wise-ink/5 mt-1 pt-3 animate-in fade-in duration-150">
-                  {faq.answer}
-                </div>
-              )}
-            </div>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.04, 0.62, 0.23, 0.98] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-2 text-xs sm:text-sm text-wise-body leading-relaxed border-t border-wise-ink/5">
+                      {faq.answer}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           );
         })}
       </div>
@@ -107,3 +132,4 @@ export const FAQSection: React.FC = () => {
   );
 };
 
+export default FAQSection;

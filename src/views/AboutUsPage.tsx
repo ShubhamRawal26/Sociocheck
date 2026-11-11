@@ -35,9 +35,13 @@ export const AboutUsPage: React.FC = () => {
         {/* The 3 Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
           {/* Pillar 1 */}
-          <div className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between">
+          <motion.div
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 350, damping: 25 }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+          >
             <div>
-              <div className="w-10 h-10 rounded-wise-lg bg-wise-primary text-wise-on-primary flex items-center justify-center font-black mb-4">
+              <div className="w-10 h-10 rounded-wise-lg bg-wise-primary text-wise-on-primary flex items-center justify-center font-black mb-4 shadow-xs">
                 <ShieldCheck size={20} />
               </div>
               <h3 className="font-black text-wise-ink text-base tracking-tight mb-2 font-sans">
@@ -50,12 +54,16 @@ export const AboutUsPage: React.FC = () => {
             <div className="mt-4 pt-3 border-t border-wise-ink/5 text-[11px] font-semibold text-wise-positive-deep">
               100% Real Status Codes
             </div>
-          </div>
+          </motion.div>
 
           {/* Pillar 2 */}
-          <div className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between">
+          <motion.div
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 350, damping: 25 }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+          >
             <div>
-              <div className="w-10 h-10 rounded-wise-lg bg-wise-ink text-wise-canvas flex items-center justify-center font-black mb-4">
+              <div className="w-10 h-10 rounded-wise-lg bg-wise-ink text-wise-canvas flex items-center justify-center font-black mb-4 shadow-xs">
                 <Lock size={20} />
               </div>
               <h3 className="font-black text-wise-ink text-base tracking-tight mb-2 font-sans">
@@ -68,12 +76,16 @@ export const AboutUsPage: React.FC = () => {
             <div className="mt-4 pt-3 border-t border-wise-ink/5 text-[11px] font-semibold text-wise-mute">
               No Query Database
             </div>
-          </div>
+          </motion.div>
 
           {/* Pillar 3 */}
-          <div className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between">
+          <motion.div
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 350, damping: 25 }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+          >
             <div>
-              <div className="w-10 h-10 rounded-wise-lg bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink flex items-center justify-center font-black mb-4">
+              <div className="w-10 h-10 rounded-wise-lg bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink flex items-center justify-center font-black mb-4 shadow-xs">
                 <Zap size={20} />
               </div>
               <h3 className="font-black text-wise-ink text-base tracking-tight mb-2 font-sans">
@@ -86,7 +98,7 @@ export const AboutUsPage: React.FC = () => {
             <div className="mt-4 pt-3 border-t border-wise-ink/5 text-[11px] font-semibold text-wise-positive-deep">
               Real-time Typing Debounce
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* How It Works Technical Section */}

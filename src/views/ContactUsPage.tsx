@@ -59,10 +59,20 @@ export const ContactUsPage: React.FC = () => {
         {/* Contact Form Card */}
         <div className="bg-wise-canvas rounded-wise-xl p-6 sm:p-8 border border-wise-ink/10 shadow-xs">
           {submitted ? (
-            <div className="py-12 text-center flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-wise-primary flex items-center justify-center text-wise-on-primary mb-4 shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="py-12 text-center flex flex-col items-center"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 500, damping: 20, delay: 0.1 }}
+                className="w-14 h-14 rounded-full bg-wise-primary flex items-center justify-center text-wise-on-primary mb-4 shadow-sm"
+              >
                 <CheckCircle2 size={28} />
-              </div>
+              </motion.div>
               <h3 className="text-2xl font-black text-wise-ink tracking-tight font-sans mb-2">
                 Message Sent
               </h3>
@@ -70,7 +80,9 @@ export const ContactUsPage: React.FC = () => {
                 Thank you, <span className="font-semibold text-wise-ink">{name}</span>. Your inquiry regarding{' '}
                 <span className="font-semibold text-wise-ink">{topic}</span> has been received.
               </p>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
                 type="button"
                 onClick={() => {
                   setSubmitted(false);
@@ -81,8 +93,8 @@ export const ContactUsPage: React.FC = () => {
                 className="px-5 py-2.5 rounded-wise-pill bg-wise-ink text-wise-canvas text-xs font-bold hover:bg-wise-ink/90 transition-colors cursor-pointer"
               >
                 Send Another Message
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Topic Selector */}
@@ -92,7 +104,8 @@ export const ContactUsPage: React.FC = () => {
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {topics.map((t) => (
-                    <button
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
                       key={t}
                       type="button"
                       onClick={() => setTopic(t)}
@@ -103,7 +116,7 @@ export const ContactUsPage: React.FC = () => {
                       }`}
                     >
                       {t}
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               </div>
@@ -158,13 +171,16 @@ export const ContactUsPage: React.FC = () => {
               )}
 
               {/* Submit Button */}
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 type="submit"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active active:scale-95 transition-all shadow-xs cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active transition-all shadow-xs cursor-pointer"
               >
                 <Send size={15} />
                 <span>Send Inquiry</span>
-              </button>
+              </motion.button>
             </form>
           )}
         </div>

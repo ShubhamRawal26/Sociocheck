@@ -1,5 +1,6 @@
 import React from 'react';
 import { Globe2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const GUIDES = [
   {
@@ -37,7 +38,13 @@ const GUIDES = [
 export const NetworkGuideSection: React.FC = () => {
   return (
     <section className="w-full max-w-4xl mx-auto py-10 sm:py-14 px-4 border-t border-wise-ink/5">
-      <div className="text-center mb-8 sm:mb-10">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.4 }}
+        className="text-center mb-8 sm:mb-10"
+      >
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-3 shadow-xs">
           <Globe2 size={13} className="text-wise-positive" />
           <span>Platform Standards</span>
@@ -48,31 +55,33 @@ export const NetworkGuideSection: React.FC = () => {
         <p className="text-xs sm:text-sm text-wise-body max-w-xl mx-auto mt-2 font-normal leading-relaxed">
           Understanding network-specific character allowances and restrictions across global platforms.
         </p>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {GUIDES.map((g, idx) => (
-          <div
+          <motion.div
             key={idx}
-            className="p-5 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: idx * 0.05, duration: 0.35 }}
+            whileHover={{ y: -3, transition: { duration: 0.2 } }}
+            className="p-5 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs hover:shadow-[0_4px_16px_rgba(14,15,12,0.06)] hover:border-wise-ink/20 transition-all flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-bold text-wise-ink font-sans">{g.network}</h3>
-                <span className="text-[11px] font-mono text-wise-positive-deep font-semibold bg-wise-primary-pale px-2 py-0.5 rounded-wise-pill border border-wise-primary-neutral/40">
-                  Verified Spec
-                </span>
+                <h3 className="font-bold text-wise-ink text-sm sm:text-base font-sans">{g.network}</h3>
               </div>
-              <p className="text-xs font-mono text-wise-body mb-2.5 pb-2 border-b border-wise-ink/5">
+              <p className="text-[11px] font-mono font-semibold text-wise-positive-deep bg-wise-primary-pale/60 px-2.5 py-1 rounded-wise-sm mb-3 inline-block">
                 {g.rules}
               </p>
-              <p className="text-xs text-wise-mute leading-relaxed">
-                {g.tip}
-              </p>
+              <p className="text-xs text-wise-body leading-relaxed font-normal">{g.tip}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
   );
 };
+
+export default NetworkGuideSection;
