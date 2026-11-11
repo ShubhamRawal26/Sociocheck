@@ -54,9 +54,9 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         {currentStatus === 'checking' && (
           <motion.div
             key="checking"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs font-semibold border border-wise-ink/10"
           >
@@ -68,16 +68,12 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         {currentStatus === 'available' && (
           <motion.div
             key="available"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: [0.8, 1.08, 1] }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.25, type: 'spring', stiffness: 450, damping: 20 }}
-            className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-bold border border-wise-primary-neutral/60 shadow-xs"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs font-bold border border-wise-positive-deep/20"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-wise-positive opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-wise-positive"></span>
-            </span>
             <CheckCircle2 size={13} className="text-wise-positive" />
             <span>Available</span>
           </motion.div>
@@ -86,9 +82,9 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         {currentStatus === 'taken' && (
           <motion.div
             key="taken"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs font-semibold border border-wise-ink/10"
           >
@@ -100,9 +96,9 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         {currentStatus === 'invalid' && (
           <motion.div
             key="invalid"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             className="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-negative-bg text-wise-canvas text-xs font-bold"
           >
@@ -127,30 +123,24 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
-      transition={{ duration: 0.22 }}
-      className={`group relative flex flex-col justify-between p-4 sm:p-5 lg:p-6 rounded-wise-xl bg-wise-canvas border transition-all duration-300 ${
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      className={`group relative flex flex-col justify-between p-4 sm:p-5 lg:p-6 rounded-wise-xl bg-wise-canvas border transition-all duration-200 ${
         currentStatus === 'available'
-          ? 'border-wise-primary-neutral shadow-[0_4px_20px_rgba(159,232,112,0.18)] hover:shadow-[0_8px_30px_rgba(159,232,112,0.28)]'
-          : 'border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.03)] hover:shadow-[0_6px_20px_rgba(14,15,12,0.07)] hover:border-wise-ink/20'
+          ? 'border-wise-positive-deep/30 shadow-xs hover:border-wise-positive-deep/60'
+          : 'border-wise-ink/10 shadow-xs hover:border-wise-ink/25'
       }`}
     >
       <div>
         {/* Top Header: Platform Icon, Name, Category & Status Badge */}
         <div className="flex items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            {/* Platform Icon Box with Hover Bounce */}
-            <motion.div
-              whileHover={{ rotate: [-2, 2, -1, 0], scale: 1.08 }}
-              transition={{ duration: 0.3 }}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink group-hover:border-wise-ink/25 transition-colors"
-            >
+            {/* Platform Icon Box */}
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink group-hover:border-wise-ink/25 transition-colors">
               <Icon size={20} />
-            </motion.div>
+            </div>
 
             <div className="min-w-0">
               <h3 className="font-black text-wise-ink text-sm sm:text-base tracking-tight leading-snug font-sans truncate">
@@ -171,8 +161,8 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
             <span className="truncate select-all" title={profileUrl}>
               {profileUrl.replace(/^https?:\/\//, '')}
             </span>
-            <motion.button
-              whileTap={{ scale: 0.85 }}
+            <button
+              type="button"
               onClick={handleCopy}
               className="p-1 text-wise-mute hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm transition-colors shrink-0 cursor-pointer"
               title="Copy URL"
@@ -181,9 +171,9 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
                 {copied ? (
                   <motion.div
                     key="copied"
-                    initial={{ scale: 0.7 }}
+                    initial={{ scale: 0.8 }}
                     animate={{ scale: 1 }}
-                    exit={{ scale: 0.7 }}
+                    exit={{ scale: 0.8 }}
                   >
                     <Check size={14} className="text-wise-positive" />
                   </motion.div>
@@ -193,50 +183,42 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.button>
+            </button>
           </div>
         </div>
 
         {/* If invalid syntax, show warning message */}
         {currentStatus === 'invalid' && (
-          <motion.div
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4 text-xs"
-          >
+          <div className="mb-4 text-xs">
             <p className="text-wise-negative font-semibold">
               {result?.statusMessage || platform.rules.allowedCharsDescription || 'Does not match network rules.'}
             </p>
-          </motion.div>
+          </div>
         )}
       </div>
 
-      {/* Action Footer with Spring Tactile Buttons */}
+      {/* Action Footer */}
       <div className="pt-3 border-t border-wise-ink/10 flex flex-col gap-2">
         {currentStatus === 'available' ? (
-          <motion.a
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
+          <a
             href={claimUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-semibold hover:bg-wise-primary-active shadow-xs hover:shadow-[0_4px_16px_rgba(159,232,112,0.35)] transition-all"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-semibold hover:bg-wise-primary-active active:scale-[0.98] transition-all"
           >
             <span>Claim handle</span>
             <ArrowUpRight size={15} />
-          </motion.a>
+          </a>
         ) : (
-          <motion.a
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
+          <a
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-canvas text-wise-ink text-sm font-semibold border border-wise-ink/20 hover:bg-wise-canvas-soft hover:border-wise-ink/35 transition-all"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-canvas text-wise-ink text-sm font-semibold border border-wise-ink/20 hover:bg-wise-canvas-soft hover:border-wise-ink/35 active:scale-[0.98] transition-all"
           >
             <span>Visit profile</span>
             <ExternalLink size={14} />
-          </motion.a>
+          </a>
         )}
       </div>
     </motion.div>

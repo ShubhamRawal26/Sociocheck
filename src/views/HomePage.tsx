@@ -271,38 +271,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onShowToast, onHasResultsCha
 
   return (
     <>
-      {/* Hero Band — Clean, focused search area with ambient aurora glow */}
-      <section className="relative w-full bg-wise-canvas-soft pt-10 sm:pt-16 pb-8 sm:pb-12 border-b border-wise-ink/5 overflow-hidden">
-        {/* Animated Aurora Glow Effect in Hero */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] h-[300px] sm:h-[380px] bg-gradient-to-r from-wise-primary/20 via-emerald-400/10 to-teal-400/15 rounded-full blur-3xl pointer-events-none animate-aurora z-0" />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-8 text-center z-10">
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-4 shadow-2xs"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-wise-positive opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-wise-positive"></span>
-            </span>
-            <span>Auditing 22 Global Networks in Real Time</span>
-          </motion.div>
-
+      {/* Hero Band — Clean, focused search area */}
+      <section className="relative w-full bg-wise-canvas-soft pt-10 sm:pt-16 pb-8 sm:pb-12 border-b border-wise-ink/5">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-8 text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl md:text-6xl font-black text-wise-ink tracking-tight font-sans leading-[1.04] mb-2 sm:mb-3"
           >
             One handle. Every network.
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm sm:text-base text-wise-body max-w-lg mx-auto font-normal leading-relaxed mb-6 sm:mb-7"
           >
             Instantly check username availability across {PLATFORMS.length} global platforms.

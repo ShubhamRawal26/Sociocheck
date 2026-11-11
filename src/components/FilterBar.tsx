@@ -42,10 +42,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="w-full bg-wise-canvas rounded-wise-xl p-3.5 sm:p-5 border border-wise-ink/10 shadow-[0_2px_12px_rgba(14,15,12,0.04)] mb-6 space-y-3.5"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full bg-wise-canvas rounded-wise-xl p-3.5 sm:p-5 border border-wise-ink/10 shadow-xs mb-6 space-y-3.5"
     >
       {/* Top Tier: Status Filters & Action Buttons */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-wise-ink/5">
@@ -94,33 +95,29 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           })}
         </div>
 
-        {/* Action Buttons — Symmetrical inline flex with spring tactile feedback */}
+        {/* Action Buttons */}
         <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
           {counts.available > 0 && (
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.96 }}
+            <button
               type="button"
               onClick={onCopyAvailable}
-              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-primary-pale text-wise-positive-deep border border-wise-primary-neutral/40 hover:bg-wise-primary hover:text-wise-on-primary transition-colors shadow-xs cursor-pointer"
+              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-primary-pale text-wise-positive-deep border border-wise-primary-neutral/40 hover:bg-wise-primary hover:text-wise-on-primary active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
               title="Copy available handles"
             >
               <Copy size={12} />
               <span>Copy available</span>
-            </motion.button>
+            </button>
           )}
 
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
+          <button
             type="button"
             onClick={onExportSummary}
-            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-canvas-soft text-wise-ink border border-wise-ink/15 hover:bg-wise-canvas hover:border-wise-ink/30 transition-colors shadow-xs cursor-pointer"
+            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-canvas-soft text-wise-ink border border-wise-ink/15 hover:bg-wise-canvas hover:border-wise-ink/30 active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
             title="Export full summary"
           >
             <Download size={12} />
             <span>Export list</span>
-          </motion.button>
+          </button>
         </div>
       </div>
 

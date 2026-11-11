@@ -60,10 +60,10 @@ export const FAQSection: React.FC = () => {
   return (
     <section className="w-full max-w-4xl mx-auto py-12 sm:py-16 px-4">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-8 sm:mb-10"
       >
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-3 shadow-xs">

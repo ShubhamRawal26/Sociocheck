@@ -104,19 +104,18 @@ export const ContactUsPage: React.FC = () => {
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {topics.map((t) => (
-                    <motion.button
-                      whileTap={{ scale: 0.95 }}
+                    <button
                       key={t}
                       type="button"
                       onClick={() => setTopic(t)}
-                      className={`px-3 py-1.5 rounded-wise-md text-xs font-semibold transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-wise-md text-xs font-semibold transition-all cursor-pointer active:scale-[0.98] ${
                         topic === t
                           ? 'bg-wise-ink text-wise-canvas shadow-xs'
                           : 'bg-wise-canvas-soft text-wise-body hover:text-wise-ink border border-wise-ink/10'
                       }`}
                     >
                       {t}
-                    </motion.button>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -171,16 +170,13 @@ export const ContactUsPage: React.FC = () => {
               )}
 
               {/* Submit Button */}
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              <button
                 type="submit"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active transition-all shadow-xs cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs cursor-pointer"
               >
                 <Send size={15} />
                 <span>Send Inquiry</span>
-              </motion.button>
+              </button>
             </form>
           )}
         </div>

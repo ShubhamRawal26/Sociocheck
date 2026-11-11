@@ -28,10 +28,11 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="w-full bg-wise-canvas rounded-wise-xl p-5 sm:p-6 border border-wise-ink/10 shadow-[0_2px_8px_rgba(14,15,12,0.04)] mb-6"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full bg-wise-canvas rounded-wise-xl p-5 sm:p-6 border border-wise-ink/10 shadow-xs mb-6"
     >
       <div className="flex items-center gap-2 mb-2">
         <Lightbulb size={16} className="text-wise-positive" />
@@ -44,21 +45,16 @@ export const UsernameSuggestions: React.FC<UsernameSuggestionsProps> = ({
       </p>
 
       <div className="flex flex-wrap gap-2">
-        {suggestions.map((item, idx) => (
-          <motion.button
+        {suggestions.map((item) => (
+          <button
             key={item}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: idx * 0.03, duration: 0.2 }}
-            whileHover={{ scale: 1.04, y: -2 }}
-            whileTap={{ scale: 0.96 }}
             type="button"
             onClick={() => onSelectSuggestion(item)}
-            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-wise-md bg-wise-canvas-soft hover:bg-wise-primary hover:text-wise-on-primary text-wise-ink text-xs font-semibold transition-colors border border-wise-ink/5 cursor-pointer shadow-2xs"
+            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-wise-md bg-wise-canvas-soft hover:bg-wise-primary hover:text-wise-on-primary text-wise-ink text-xs font-semibold transition-all border border-wise-ink/5 cursor-pointer shadow-2xs active:scale-[0.98]"
           >
             <span>@{item}</span>
-            <ArrowRight size={13} className="text-wise-mute group-hover:text-wise-on-primary group-hover:translate-x-1 transition-transform duration-150" />
-          </motion.button>
+            <ArrowRight size={13} className="text-wise-mute group-hover:text-wise-on-primary transition-colors" />
+          </button>
         ))}
       </div>
     </motion.div>

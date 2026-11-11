@@ -44,15 +44,11 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
           className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group shrink-0"
         >
           {/* Logo mark with Wise primary green accent */}
-          <motion.div
-            whileHover={{ scale: 1.08, rotate: [0, -4, 4, 0] }}
-            transition={{ duration: 0.25 }}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-wise-md bg-[#0e0f0c] dark:bg-[#1c1d22] border border-transparent dark:border-white/10 flex items-center justify-center relative overflow-hidden shadow-xs"
-          >
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-wise-md bg-[#0e0f0c] dark:bg-[#1c1d22] border border-transparent dark:border-white/10 flex items-center justify-center relative overflow-hidden shadow-xs group-hover:bg-wise-ink/80 transition-colors">
             <span className="font-black text-wise-primary text-sm sm:text-base tracking-tighter leading-none">
               @
             </span>
-          </motion.div>
+          </div>
 
           <div className="flex items-baseline gap-1.5 sm:gap-2">
             <span className="text-lg sm:text-xl font-black text-wise-ink tracking-tight font-sans">

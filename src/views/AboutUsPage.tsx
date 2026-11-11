@@ -36,9 +36,11 @@ export const AboutUsPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
           {/* Pillar 1 */}
           <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:border-wise-ink/25 transition-colors"
           >
             <div>
               <div className="w-10 h-10 rounded-wise-lg bg-wise-primary text-wise-on-primary flex items-center justify-center font-black mb-4 shadow-xs">
@@ -58,9 +60,11 @@ export const AboutUsPage: React.FC = () => {
 
           {/* Pillar 2 */}
           <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ delay: 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:border-wise-ink/25 transition-colors"
           >
             <div>
               <div className="w-10 h-10 rounded-wise-lg bg-wise-ink text-wise-canvas flex items-center justify-center font-black mb-4 shadow-xs">
@@ -80,9 +84,11 @@ export const AboutUsPage: React.FC = () => {
 
           {/* Pillar 3 */}
           <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ delay: 0.16, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs flex flex-col justify-between hover:border-wise-ink/25 transition-colors"
           >
             <div>
               <div className="w-10 h-10 rounded-wise-lg bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink flex items-center justify-center font-black mb-4 shadow-xs">

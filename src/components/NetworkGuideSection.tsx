@@ -39,10 +39,10 @@ export const NetworkGuideSection: React.FC = () => {
   return (
     <section className="w-full max-w-4xl mx-auto py-10 sm:py-14 px-4 border-t border-wise-ink/5">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-8 sm:mb-10"
       >
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-wise-pill bg-wise-canvas border border-wise-ink/10 text-xs font-semibold text-wise-body mb-3 shadow-xs">
@@ -61,12 +61,11 @@ export const NetworkGuideSection: React.FC = () => {
         {GUIDES.map((g, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.05, duration: 0.35 }}
-            whileHover={{ y: -3, transition: { duration: 0.2 } }}
-            className="p-5 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs hover:shadow-[0_4px_16px_rgba(14,15,12,0.06)] hover:border-wise-ink/20 transition-all flex flex-col justify-between"
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ delay: idx * 0.05, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="p-5 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs hover:border-wise-ink/25 transition-colors flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
