@@ -134,25 +134,25 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
       }`}
     >
       <div>
-        {/* Top Header: Platform Icon, Name, Category & Status Badge */}
-        <div className="flex items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            {/* Platform Icon Box */}
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink group-hover:border-wise-ink/25 transition-colors">
-              <Icon size={20} />
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="font-black text-wise-ink text-sm sm:text-base tracking-tight leading-snug font-sans truncate">
-                {platform.name}
-              </h3>
-              <span className="text-[11px] sm:text-xs font-medium text-wise-mute capitalize block leading-tight mt-0.5">
-                {platform.category}
-              </span>
-            </div>
+        {/* Top Header: Platform Icon on Left, Status Badge on Right */}
+        <div className="flex items-start justify-between gap-2.5 mb-3.5">
+          {/* Platform Icon Box */}
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-wise-lg flex items-center justify-center shrink-0 bg-wise-canvas-soft border border-wise-ink/10 text-wise-ink group-hover:border-wise-ink/25 transition-colors shadow-2xs">
+            <Icon size={20} />
           </div>
 
+          {/* Status Badge */}
           {getStatusBadge()}
+        </div>
+
+        {/* Platform Name & Category — Full width, never hidden or truncated */}
+        <div className="mb-3.5">
+          <h3 className="font-black text-wise-ink text-base sm:text-lg tracking-tight leading-snug font-sans">
+            {platform.name}
+          </h3>
+          <span className="text-[11px] sm:text-xs font-medium text-wise-mute capitalize block leading-tight mt-0.5">
+            {platform.category}
+          </span>
         </div>
 
         {/* Profile URL Preview Band */}
