@@ -172,7 +172,7 @@ export const ContactUsPage: React.FC = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs cursor-pointer"
+                className="w-full sm:w-auto h-11 px-6 rounded-wise-lg bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs cursor-pointer flex items-center justify-center gap-2"
               >
                 <Send size={15} />
                 <span>Send Inquiry</span>

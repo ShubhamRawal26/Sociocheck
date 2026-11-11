@@ -127,7 +127,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className={`group relative flex flex-col justify-between p-4 sm:p-5 lg:p-6 rounded-wise-xl bg-wise-canvas border transition-all duration-200 ${
+      className={`group relative flex flex-col justify-between p-4 sm:p-5 lg:p-5.5 rounded-wise-xl bg-wise-canvas border transition-all duration-200 min-h-[216px] ${
         currentStatus === 'available'
           ? 'border-wise-positive-deep/30 shadow-xs hover:border-wise-positive-deep/60'
           : 'border-wise-ink/10 shadow-xs hover:border-wise-ink/25'
@@ -156,16 +156,17 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
         </div>
 
         {/* Profile URL Preview Band */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-wise-md bg-wise-canvas-soft text-xs font-mono text-wise-body border border-wise-ink/5 group-hover:border-wise-ink/10 transition-colors">
+        <div className="mb-3.5">
+          <div className="h-9 px-3 rounded-wise-md bg-wise-canvas-soft text-xs font-mono text-wise-body border border-wise-ink/5 group-hover:border-wise-ink/10 transition-colors flex items-center justify-between gap-2">
             <span className="truncate select-all" title={profileUrl}>
               {profileUrl.replace(/^https?:\/\//, '')}
             </span>
             <button
               type="button"
               onClick={handleCopy}
-              className="p-1 text-wise-mute hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm transition-colors shrink-0 cursor-pointer"
+              className="w-6 h-6 flex items-center justify-center text-wise-mute hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm transition-colors shrink-0 cursor-pointer"
               title="Copy URL"
+              aria-label={`Copy ${platform.name} URL`}
             >
               <AnimatePresence mode="wait">
                 {copied ? (
@@ -189,7 +190,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
 
         {/* If invalid syntax, show warning message */}
         {currentStatus === 'invalid' && (
-          <div className="mb-4 text-xs">
+          <div className="mb-3 text-xs">
             <p className="text-wise-negative font-semibold">
               {result?.statusMessage || platform.rules.allowedCharsDescription || 'Does not match network rules.'}
             </p>
@@ -204,7 +205,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
             href={claimUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-semibold hover:bg-wise-primary-active active:scale-[0.98] transition-all"
+            className="w-full h-10 flex items-center justify-center gap-2 px-4 rounded-wise-lg bg-wise-primary text-wise-on-primary text-xs sm:text-sm font-bold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs"
           >
             <span>Claim handle</span>
             <ArrowUpRight size={15} />
@@ -214,7 +215,7 @@ export const PlatformCard: React.FC<PlatformCardProps> = ({
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-wise-xl bg-wise-canvas text-wise-ink text-sm font-semibold border border-wise-ink/20 hover:bg-wise-canvas-soft hover:border-wise-ink/35 active:scale-[0.98] transition-all"
+            className="w-full h-10 flex items-center justify-center gap-2 px-4 rounded-wise-lg bg-wise-canvas text-wise-ink text-xs sm:text-sm font-semibold border border-wise-ink/20 hover:bg-wise-canvas-soft hover:border-wise-ink/35 active:scale-[0.98] transition-all"
           >
             <span>Visit profile</span>
             <ExternalLink size={14} />

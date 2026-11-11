@@ -165,16 +165,16 @@ export const AboutUsPage: React.FC = () => {
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="p-8 rounded-wise-xl bg-wise-ink text-wise-canvas text-center">
+        <div className="p-8 sm:p-10 rounded-wise-xl bg-wise-ink text-wise-canvas text-center">
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight font-sans mb-2 text-wise-canvas">
             Ready to audit your personal or brand handle?
           </h2>
           <p className="text-sm text-wise-canvas-soft/80 max-w-md mx-auto mb-6">
-            Enter your desired handle and discover availability across all 15 networks immediately.
+            Enter your desired handle and discover availability across all {PLATFORMS.length} networks immediately.
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-wise-xl bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active transition-all"
+            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-wise-lg bg-wise-primary text-wise-on-primary text-sm font-bold hover:bg-wise-primary-active active:scale-[0.98] transition-all shadow-xs"
           >
             <span>Start Checking</span>
             <ArrowRight size={16} />

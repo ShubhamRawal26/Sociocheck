@@ -42,12 +42,12 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-20px' }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full bg-wise-canvas rounded-wise-xl p-4 sm:p-6 border border-wise-ink/10 shadow-xs mb-6"
+      className="w-full bg-wise-canvas rounded-wise-xl p-5 sm:p-6 border border-wise-ink/10 shadow-xs mb-6"
     >
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
         {/* Left: Checked Handle and Headline */}
-        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-wise-xl bg-[#0e0f0c] dark:bg-[#1f2127] border border-transparent dark:border-white/10 text-wise-primary flex items-center justify-center font-black text-xl sm:text-2xl shrink-0 shadow-xs select-none">
+        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-wise-lg bg-[#0e0f0c] dark:bg-[#1a1b20] border border-transparent dark:border-white/10 text-wise-primary flex items-center justify-center font-black text-xl sm:text-2xl shrink-0 shadow-xs select-none">
             @
           </div>
           <div className="min-w-0">
@@ -60,6 +60,7 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
                 onClick={handleCopyUser}
                 className="p-1.5 text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-sm transition-colors shrink-0 cursor-pointer"
                 title="Copy handle"
+                aria-label="Copy handle to clipboard"
               >
                 <AnimatePresence mode="wait">
                   {copiedUsername ? (
@@ -83,14 +84,14 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
         {/* Center: Status Badges */}
         <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
           {/* Positive Badge */}
-          <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs sm:text-sm font-semibold border border-wise-positive-deep/20">
+          <div className="h-9 px-3.5 rounded-wise-pill bg-wise-primary-pale text-wise-positive-deep text-xs sm:text-sm font-semibold border border-wise-positive-deep/20 flex items-center gap-2">
             <CheckCircle2 size={15} className="text-wise-positive shrink-0" />
             <span className="font-black text-sm sm:text-base">{counts.available}</span>
             <span>Available</span>
           </div>
 
           {/* Registered Badge */}
-          <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs sm:text-sm font-semibold border border-wise-ink/10">
+          <div className="h-9 px-3.5 rounded-wise-pill bg-wise-canvas-soft text-wise-body text-xs sm:text-sm font-semibold border border-wise-ink/10 flex items-center gap-2">
             <XCircle size={15} className="text-wise-mute shrink-0" />
             <span className="font-black text-sm sm:text-base text-wise-ink">{counts.taken}</span>
             <span>Registered</span>
@@ -102,7 +103,7 @@ export const SummaryBanner: React.FC<SummaryBannerProps> = ({
           <button
             type="button"
             onClick={handleReportClick}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-wise-xl bg-wise-ink hover:bg-wise-ink/90 active:scale-[0.98] text-wise-canvas text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+            className="flex-1 sm:flex-none h-10 px-5 rounded-wise-lg bg-wise-ink hover:bg-wise-ink/90 active:scale-[0.98] text-wise-canvas text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center gap-2"
           >
             {copiedReport ? <Check size={15} className="text-wise-primary shrink-0" /> : <Share2 size={15} className="shrink-0" />}
             <span>{copiedReport ? 'Report copied!' : 'Copy report'}</span>

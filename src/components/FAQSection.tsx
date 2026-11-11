@@ -70,7 +70,7 @@ export const FAQSection: React.FC = () => {
           <HelpCircle size={13} className="text-wise-positive" />
           <span>Frequently Asked Questions</span>
         </div>
-        <h2 className="text-2xl sm:text-4xl font-black text-wise-ink tracking-tight font-sans">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-wise-ink tracking-tight font-sans">
           Everything You Need to Know
         </h2>
         <p className="text-xs sm:text-sm text-wise-body max-w-lg mx-auto mt-2 font-normal leading-relaxed">

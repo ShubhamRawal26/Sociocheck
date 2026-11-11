@@ -107,16 +107,16 @@ export const Header: React.FC<HeaderProps> = ({ onReset, hasSearched }) => {
         {/* Right side navigation & status badges */}
         <div className="flex items-center gap-2 sm:gap-3">
           {hasSearched && onReset && (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.92 }}
+            <button
+              type="button"
               onClick={onReset}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-pill transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas-soft rounded-wise-pill border border-wise-ink/10 transition-colors cursor-pointer shrink-0 active:scale-[0.97]"
               title="Reset query"
+              aria-label="Reset search query"
             >
-              <RotateCcw size={12} className="transition-transform group-hover:-rotate-90 duration-200" />
+              <RotateCcw size={12} className="shrink-0" />
               <span className="hidden xs:inline">Reset</span>
-            </motion.button>
+            </button>
           )}
 
           {/* Theme Slider Toggle */}

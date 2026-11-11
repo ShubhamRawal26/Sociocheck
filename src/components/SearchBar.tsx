@@ -65,10 +65,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       className="w-full max-w-2xl mx-auto"
     >
       {/* Sleek Minimalist Search Bar */}
-      <div className="relative bg-wise-canvas rounded-wise-xl p-2 sm:p-2.5 border border-wise-ink/10 shadow-xs hover:border-wise-ink/25 focus-within:border-wise-ink focus-within:shadow-sm transition-all duration-200 flex flex-col sm:flex-row items-center gap-2">
-        {/* Input Field */}
-        <div className="relative flex items-center w-full bg-wise-canvas-soft rounded-wise-lg border border-wise-ink/10 focus-within:border-wise-ink focus-within:bg-wise-canvas transition-colors px-3 py-2 sm:py-2.5">
-          <span className="pl-1 sm:pl-2 pr-1 text-wise-mute font-black text-xl sm:text-2xl select-none leading-none shrink-0">
+      <div className="relative bg-wise-canvas rounded-wise-xl p-2 sm:p-2.5 border border-wise-ink/10 shadow-xs hover:border-wise-ink/25 focus-within:border-wise-ink focus-within:shadow-sm transition-all duration-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
+        {/* Input Field Container */}
+        <div className="relative flex items-center flex-1 w-full h-[50px] sm:h-[54px] bg-wise-canvas-soft rounded-wise-lg border border-wise-ink/10 focus-within:border-wise-ink focus-within:bg-wise-canvas transition-colors px-3 sm:px-3.5">
+          <span className="pl-0.5 sm:pl-1 pr-1.5 text-wise-mute/80 font-black text-xl sm:text-2xl select-none leading-none shrink-0">
             @
           </span>
 
@@ -83,11 +83,11 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             spellCheck={false}
             autoCapitalize="none"
             autoCorrect="off"
-            className="w-full min-w-0 bg-transparent text-lg sm:text-2xl font-black text-wise-ink placeholder:text-wise-mute/50 placeholder:font-normal focus:outline-none tracking-tight py-1"
+            className="w-full min-w-0 bg-transparent text-lg sm:text-2xl font-black text-wise-ink placeholder:text-wise-mute/45 placeholder:font-normal focus:outline-none tracking-tight py-1 h-full"
           />
 
           {/* Quick Actions inside Input Box */}
-          <div className="flex items-center gap-1.5 pr-1 shrink-0">
+          <div className="flex items-center gap-1.5 pr-0.5 shrink-0">
             <AnimatePresence mode="wait">
               {username.length > 0 ? (
                 <button
@@ -96,6 +96,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   onClick={onClear}
                   className="p-1.5 text-wise-mute hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm transition-colors cursor-pointer"
                   title="Clear"
+                  aria-label="Clear username"
                 >
                   <X size={18} />
                 </button>
@@ -104,8 +105,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   key="paste-btn"
                   type="button"
                   onClick={handlePaste}
-                  className="hidden xs:flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm border border-dashed border-wise-ink/20 transition-colors cursor-pointer"
+                  className="hidden xs:flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-wise-body hover:text-wise-ink hover:bg-wise-canvas rounded-wise-sm border border-dashed border-wise-ink/20 transition-colors cursor-pointer"
                   title="Paste handle"
+                  aria-label="Paste from clipboard"
                 >
                   <Clipboard size={12} />
                   <span>Paste</span>
@@ -120,7 +122,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           type="button"
           onClick={onCheck}
           disabled={isLoading || username.trim().length === 0}
-          className={`w-full sm:w-auto h-[46px] sm:h-[54px] px-6 sm:px-7 rounded-wise-lg text-sm sm:text-base font-bold transition-all duration-150 select-none shrink-0 flex items-center justify-center gap-2 cursor-pointer ${
+          className={`w-full sm:w-auto h-[50px] sm:h-[54px] px-6 sm:px-8 rounded-wise-lg text-sm sm:text-base font-bold transition-all duration-150 select-none shrink-0 flex items-center justify-center gap-2 cursor-pointer ${
             isLoading || username.trim().length === 0
               ? 'bg-wise-canvas-soft text-wise-mute border border-wise-ink/10 cursor-not-allowed'
               : 'bg-wise-primary text-wise-on-primary hover:bg-wise-primary-active active:scale-[0.98] shadow-xs'
@@ -142,14 +144,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
       {/* Floating Sample Chips */}
       {username.length === 0 && onQuickSelect && (
-        <div className="mt-3 flex items-center justify-center gap-2 text-xs flex-wrap">
-          <span className="text-wise-mute font-medium">Try:</span>
+        <div className="mt-3.5 flex items-center justify-center gap-2 text-xs flex-wrap">
+          <span className="text-wise-mute font-medium text-xs">Try:</span>
           {quickSamples.map((sample) => (
             <button
               key={sample}
               type="button"
               onClick={() => onQuickSelect(sample)}
-              className="px-2.5 py-0.5 rounded-wise-pill bg-wise-canvas hover:bg-wise-primary-pale hover:text-wise-positive-deep text-wise-body border border-wise-ink/10 transition-colors font-mono font-semibold cursor-pointer shadow-2xs"
+              className="h-7 px-3 flex items-center rounded-wise-pill bg-wise-canvas hover:bg-wise-primary-pale hover:text-wise-positive-deep text-wise-body border border-wise-ink/10 transition-colors font-mono font-semibold cursor-pointer shadow-2xs text-xs active:scale-[0.97]"
             >
               @{sample}
             </button>

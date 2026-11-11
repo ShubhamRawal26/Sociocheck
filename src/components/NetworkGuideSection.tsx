@@ -37,7 +37,7 @@ const GUIDES = [
 
 export const NetworkGuideSection: React.FC = () => {
   return (
-    <section className="w-full max-w-4xl mx-auto py-10 sm:py-14 px-4 border-t border-wise-ink/5">
+    <section className="w-full max-w-4xl mx-auto py-12 sm:py-16 px-4 border-t border-wise-ink/5">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export const NetworkGuideSection: React.FC = () => {
           <Globe2 size={13} className="text-wise-positive" />
           <span>Platform Standards</span>
         </div>
-        <h2 className="text-2xl sm:text-4xl font-black text-wise-ink tracking-tight font-sans">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-wise-ink tracking-tight font-sans">
           Social Media Username Guidelines & Rules
         </h2>
         <p className="text-xs sm:text-sm text-wise-body max-w-xl mx-auto mt-2 font-normal leading-relaxed">
@@ -57,7 +57,7 @@ export const NetworkGuideSection: React.FC = () => {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {GUIDES.map((g, idx) => (
           <motion.div
             key={idx}
@@ -65,16 +65,16 @@ export const NetworkGuideSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-30px' }}
             transition={{ delay: idx * 0.05, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="p-5 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs hover:border-wise-ink/25 transition-colors flex flex-col justify-between"
+            className="p-5 sm:p-6 rounded-wise-xl bg-wise-canvas border border-wise-ink/10 shadow-xs hover:border-wise-ink/25 transition-colors flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-bold text-wise-ink text-sm sm:text-base font-sans">{g.network}</h3>
               </div>
-              <p className="text-[11px] font-mono font-semibold text-wise-positive-deep bg-wise-primary-pale/60 px-2.5 py-1 rounded-wise-sm mb-3 inline-block">
+              <p className="text-[11px] font-mono font-semibold text-wise-positive-deep bg-wise-primary-pale border border-wise-positive-deep/15 px-2.5 py-1 rounded-wise-sm mb-3 inline-block self-start">
                 {g.rules}
               </p>
-              <p className="text-xs text-wise-body leading-relaxed font-normal">{g.tip}</p>
+              <p className="text-xs sm:text-[13px] text-wise-body leading-relaxed font-normal">{g.tip}</p>
             </div>
           </motion.div>
         ))}

@@ -59,7 +59,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onStatusChange(item.id)}
-                className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                className={`relative h-8 flex items-center gap-1.5 px-3.5 rounded-wise-pill text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                   isActive
                     ? item.id === 'available'
                       ? 'text-wise-on-primary'
@@ -101,7 +101,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               type="button"
               onClick={onCopyAvailable}
-              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-primary-pale text-wise-positive-deep border border-wise-primary-neutral/40 hover:bg-wise-primary hover:text-wise-on-primary active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
+              className="flex-1 md:flex-none h-8 flex items-center justify-center gap-1.5 px-3.5 rounded-wise-pill text-xs font-semibold bg-wise-primary-pale text-wise-positive-deep border border-wise-primary-neutral/40 hover:bg-wise-primary hover:text-wise-on-primary active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
               title="Copy available handles"
             >
               <Copy size={12} />
@@ -112,7 +112,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <button
             type="button"
             onClick={onExportSummary}
-            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-wise-pill text-xs font-semibold bg-wise-canvas-soft text-wise-ink border border-wise-ink/15 hover:bg-wise-canvas hover:border-wise-ink/30 active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
+            className="flex-1 md:flex-none h-8 flex items-center justify-center gap-1.5 px-3.5 rounded-wise-pill text-xs font-semibold bg-wise-canvas-soft text-wise-ink border border-wise-ink/15 hover:bg-wise-canvas hover:border-wise-ink/30 active:scale-[0.98] transition-colors shadow-xs cursor-pointer"
             title="Export full summary"
           >
             <Download size={12} />
@@ -124,7 +124,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* Bottom Tier: Category Selector & Search Input */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Category Selector Pills with Sliding Pill */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 md:pb-0">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -132,7 +132,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => onCategoryChange(cat)}
-                className={`relative px-3 py-1.5 rounded-wise-pill text-xs capitalize transition-colors shrink-0 cursor-pointer ${
+                className={`relative h-8 flex items-center px-3.5 rounded-wise-pill text-xs capitalize transition-colors shrink-0 cursor-pointer ${
                   isActive ? 'font-bold text-wise-ink' : 'font-semibold text-wise-mute hover:text-wise-ink'
                 }`}
               >
@@ -149,26 +149,25 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           })}
         </div>
 
-        {/* Search Input — Symmetrical with subtle glow */}
+        {/* Search Input */}
         <div className="relative w-full md:w-64 shrink-0">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-wise-mute" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-wise-mute pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search network name..."
-            className="w-full pl-8 pr-7 py-1.5 bg-wise-canvas-soft border border-wise-ink/15 rounded-wise-pill text-xs font-medium text-wise-ink placeholder:text-wise-mute focus:outline-none focus:border-wise-ink focus:bg-wise-canvas transition-all"
+            className="w-full h-8 pl-8 pr-7 bg-wise-canvas-soft border border-wise-ink/15 rounded-wise-pill text-xs font-medium text-wise-ink placeholder:text-wise-mute focus:outline-none focus:border-wise-ink focus:bg-wise-canvas transition-all"
           />
           {searchQuery && (
-            <motion.button
-              whileTap={{ scale: 0.85 }}
+            <button
               type="button"
               onClick={() => onSearchChange('')}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-wise-mute hover:text-wise-ink p-0.5 transition-colors cursor-pointer"
               title="Clear search"
             >
               <X size={12} />
-            </motion.button>
+            </button>
           )}
         </div>
       </div>
